@@ -410,15 +410,18 @@
         .dark #models .group div > span {
             color: #e2e8f0 !important;
         }
-        .dark #models .group a {
+        .dark #models .group .car-card-btn {
             border-color: rgba(255, 255, 255, 0.18) !important;
             color: #e2e8f0 !important;
             background-color: transparent !important;
         }
-        .dark #models .group a:hover {
+        .dark #models .group .car-card-btn:hover {
             border-color: #00aad2 !important;
             background-color: #002c5f !important;
             color: #ffffff !important;
+        }
+        .dark #models .group a:not(.car-card-btn) {
+            background-color: transparent !important;
         }
     </style>
     @livewireStyles
@@ -701,12 +704,12 @@
                         <!-- Bottom: 2 Stacked Rectangular Outline Buttons (Official Hyundai.com Style) -->
                         <div class="space-y-2.5 pt-2 relative z-10">
                             <a href="{{ route('car.show', $car->slug) }}" 
-                               class="block w-full py-3 px-4 border border-gray-300 dark:border-slate-700 hover:border-gray-950 hover:bg-gray-950 dark:hover:border-cyan-400 dark:hover:bg-cyan-500/20 text-gray-700 dark:text-slate-200 hover:text-white text-xs font-semibold uppercase tracking-[0.2em] text-center transition duration-200 cursor-pointer">
+                               class="car-card-btn block w-full py-3 px-4 border border-gray-300 dark:border-slate-700 hover:border-gray-950 hover:bg-gray-950 dark:hover:border-cyan-400 dark:hover:bg-cyan-500/20 text-gray-700 dark:text-slate-200 hover:text-white text-xs font-semibold uppercase tracking-[0.2em] text-center transition duration-200 cursor-pointer">
                                 DETAIL
                             </a>
                             <a href="{{ route('quotation', ['car_id' => $car->id]) }}" 
                                target="_blank"
-                               class="block w-full py-3 px-4 border border-gray-300 dark:border-slate-700 hover:border-[#002c5f] hover:bg-[#002c5f] dark:hover:border-cyan-400 dark:hover:bg-blue-600 text-gray-700 dark:text-slate-200 hover:text-white text-xs font-semibold uppercase tracking-[0.2em] text-center transition duration-200">
+                               class="car-card-btn block w-full py-3 px-4 border border-gray-300 dark:border-slate-700 hover:border-[#002c5f] hover:bg-[#002c5f] dark:hover:border-cyan-400 dark:hover:bg-blue-600 text-gray-700 dark:text-slate-200 hover:text-white text-xs font-semibold uppercase tracking-[0.2em] text-center transition duration-200">
                                 GET QUOTE
                             </a>
                         </div>
