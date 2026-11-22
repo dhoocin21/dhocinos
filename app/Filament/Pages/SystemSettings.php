@@ -77,12 +77,55 @@ class SystemSettings extends Page
 
         $featuredTestDriveIds = Setting::getJson('featured_test_drive_car_ids', []);
 
+        $savedScenes = Setting::getJson('motion_reel_scenes', null);
+        if (empty($savedScenes)) {
+            $savedScenes = [
+                [
+                    'badge' => 'PROBLEM SOLVED #1',
+                    'title' => 'Brosur Kertas & Chat Tercecer?',
+                    'description' => 'Sales konvensional kehilangan hingga 68% calon pembeli karena informasi lambat, katalog PDF yang berat, dan tidak ada sistem tracking pengunjung otomatis.',
+                    'icon' => 'document',
+                    'color' => 'rose',
+                ],
+                [
+                    'badge' => 'INNOVATION #2',
+                    'title' => 'Showroom Virtual 24 Jam Siaga',
+                    'description' => 'Katalog 3D interaktif, simulasi kredit instan, dan visualisasi eksterior 360° yang bisa diakses calon pelanggan dari mana saja kapan saja.',
+                    'icon' => 'showroom',
+                    'color' => 'cyan',
+                ],
+                [
+                    'badge' => 'CONVERSION SPEED #3',
+                    'title' => 'Booking Test Drive Masuk 3 Detik',
+                    'description' => 'Data calon customer dan minat unit terformat rapi dan langsung dikirim ke WhatsApp sales consultant tanpa perlu isi form panjang yang melelahkan.',
+                    'icon' => 'whatsapp',
+                    'color' => 'emerald',
+                ],
+                [
+                    'badge' => 'INTELLIGENCE #4',
+                    'title' => 'Dashboard Analitik Real-Time',
+                    'description' => 'Pantau traffic asal iklan (Google Ads, Meta Pixel, TikTok), mobil paling banyak dilihat, hingga heatmaps durasi kunjungan secara transparan.',
+                    'icon' => 'analytics',
+                    'color' => 'indigo',
+                ],
+                [
+                    'badge' => 'GET STARTED TODAY',
+                    'title' => 'Siap Tingkatkan Penjualan Anda?',
+                    'description' => 'Upgrade strategi digital marketing Anda sekarang bersama platform showroom masa depan.',
+                    'icon' => 'cta',
+                    'color' => 'amber',
+                ],
+            ];
+        }
+
         $this->form->fill([
             'site_name' => Setting::get('site_name', 'Hyundai Gowa HR Muhammad'),
             'site_logo' => Setting::get('site_logo'),
             'navbar_show_verified_badge' => (bool) Setting::get('navbar_show_verified_badge', true),
             'featured_test_drive_car_ids' => $featuredTestDriveIds,
             'ev_calculator_models' => $savedEv,
+            'motion_reel_duration_per_scene' => (int) Setting::get('motion_reel_duration_per_scene', 6),
+            'motion_reel_scenes' => $savedScenes,
             'ai_provider' => Setting::get('ai_provider', 'gemini'),
             'ai_model' => Setting::get('ai_model', 'gemini-1.5-flash'),
             'ai_api_key' => $decryptedKey,
@@ -239,6 +282,70 @@ class SystemSettings extends Page
                             ->helperText('Mobil listrik di atas akan muncul sebagai pilihan di fitur "Kalkulator Hemat Listrik vs Bensin" di halaman depan.'),
                     ]),
 
+                Section::make('🎬 AutoShow Motion Reel (Storyboard Scenes)')
+                    ->description('Atur teks narasi, judul, badge, ikon, tema warna, dan alur cerita presentasi video animasi 60 detik yang muncul pada modal "Tonton Motion Reel".')
+                    ->schema([
+                        TextInput::make('motion_reel_duration_per_scene')
+                            ->label('Durasi Putar Otomatis per Scene (Detik)')
+                            ->numeric()
+                            ->default(6)
+                            ->minValue(3)
+                            ->maxValue(30)
+                            ->helperText('Berapa detik tiap scene diputar secara otomatis sebelum berganti ke scene berikutnya.')
+                            ->columnSpanFull(),
+
+                        Repeater::make('motion_reel_scenes')
+                            ->label('Daftar Scene Storyboard Motion Graphic')
+                            ->schema([
+                                TextInput::make('badge')
+                                    ->label('Badge / Kategori Scene')
+                                    ->placeholder('Contoh: PROBLEM SOLVED #1')
+                                    ->required()
+                                    ->columnSpan(2),
+                                TextInput::make('title')
+                                    ->label('Judul Headline Scene')
+                                    ->placeholder('Contoh: Brosur Kertas & Chat Tercecer?')
+                                    ->required()
+                                    ->columnSpan(3),
+                                Select::make('icon')
+                                    ->label('Ikon Visual')
+                                    ->options([
+                                        'document' => '📄 Dokumen / Brosur Lama',
+                                        'showroom' => '🌐 3D Showroom Virtual',
+                                        'whatsapp' => '💬 WhatsApp Closing Instan',
+                                        'analytics' => '📊 Dashboard Analitik',
+                                        'cta' => '⭐ Call To Action (Hubungi Sales)',
+                                    ])
+                                    ->default('document')
+                                    ->required()
+                                    ->columnSpan(2),
+                                Select::make('color')
+                                    ->label('Tema Warna Aksen')
+                                    ->options([
+                                        'rose' => 'Merah Rose (Masalah / Alert)',
+                                        'cyan' => 'Biru Cyan (Inovasi & Teknologi)',
+                                        'emerald' => 'Hijau Emerald (WhatsApp & Sukses)',
+                                        'indigo' => 'Ungu Indigo (Analitik & Data)',
+                                        'amber' => 'Kuning Amber (Bintang / Closing)',
+                                    ])
+                                    ->default('cyan')
+                                    ->required()
+                                    ->columnSpan(3),
+                                \Filament\Forms\Components\Textarea::make('description')
+                                    ->label('Teks Narasi / Deskripsi Scene')
+                                    ->placeholder('Tuliskan narasi penjelasan lengkap untuk scene ini...')
+                                    ->rows(3)
+                                    ->required()
+                                    ->columnSpanFull(),
+                            ])
+                            ->columns(5)
+                            ->reorderable()
+                            ->collapsible()
+                            ->itemLabel(fn (array $state): ?string => ($state['badge'] ?? '') . ' - ' . ($state['title'] ?? 'Scene'))
+                            ->createItemButtonLabel('Tambah Scene Storyboard Baru')
+                            ->columnSpanFull(),
+                    ]),
+
                 Section::make('Digital Marketing, Google Ads & SEO Engine')
                     ->description('Kelola ID pelacakan iklan Google Ads, GTM, Meta Pixel, serta judul dan deskripsi SEO untuk mendatangkan banyak calon pembeli.')
                     ->schema([
@@ -380,6 +487,7 @@ class SystemSettings extends Page
                 'meta_keywords', 'dealer_address', 'dealer_maps_url', 'geo_coordinates', 'lead_modal_enabled',
                 'telegram_notifications_enabled', 'telegram_bot_token', 'telegram_chat_id',
                 'featured_test_drive_car_ids', 'ev_calculator_models',
+                'motion_reel_duration_per_scene', 'motion_reel_scenes',
                 'auto_pilot_enabled', 'auto_pilot_frequency', 'auto_pilot_sync_official', 'auto_pilot_generate_ai'
             ];
             foreach ($allowedKeys as $key) {

@@ -205,6 +205,19 @@
                      x-transition:leave-end="opacity-0 translate-y-2 scale-95"
                      class="absolute top-full left-1/2 -translate-x-1/2 w-80 bg-white dark:bg-[#0c1527] border border-gray-100 dark:border-slate-800 rounded-2xl shadow-2xl p-2.5 z-50 normal-case tracking-normal">
                     
+                    <a href="{{ url('/#motion-showcase') }}" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/70 transition group">
+                        <div class="p-2 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 group-hover:scale-105 transition-transform shrink-0">
+                            <span class="text-sm">⚡</span>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-xs font-bold text-gray-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400">Motion Lab (60 FPS)</span>
+                                <span class="text-[9px] px-1.5 py-0.5 rounded bg-cyan-100 dark:bg-cyan-950/80 text-cyan-700 dark:text-cyan-300 font-bold">New</span>
+                            </div>
+                            <p class="text-[11px] text-gray-500 dark:text-slate-400 mt-0.5 font-normal leading-tight">Simulasi akselerasi, HUD & motion reel</p>
+                        </div>
+                    </a>
+
                     <a href="{{ url('/#virtual-360') }}" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/70 transition group">
                         <div class="p-2 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 group-hover:scale-105 transition-transform shrink-0">
                             <svg width="16" height="16" style="width:16px; height:16px;" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"/></svg>
@@ -397,6 +410,10 @@
                      </div>
                  </div>
 
+                  <a href="{{ url('/#motion-showcase') }}" @click="mobileOpen = false" class="text-cyan-600 dark:text-cyan-400 font-bold hover:text-cyan-700 transition-colors py-2 border-b border-gray-50 dark:border-slate-800/50 flex items-center justify-between">
+                      <span class="flex items-center gap-1.5"><span class="text-cyan-500">⚡</span> Motion Lab (60 FPS)</span>
+                      <span class="text-[9px] bg-cyan-100 dark:bg-cyan-950/60 text-cyan-800 dark:text-cyan-300 border border-cyan-300/30 px-2 py-0.5 rounded-full font-black uppercase">Interactive HUD</span>
+                  </a>
                   <a href="{{ url('/#virtual-360') }}" @click="mobileOpen = false" class="hover:text-[#002c5f] dark:hover:text-cyan-400 transition-colors py-2 border-b border-gray-50 dark:border-slate-800/50">360° Studio</a>
                   <a href="{{ url('/#ev-savings') }}" @click="mobileOpen = false" class="text-cyan-600 dark:text-cyan-400 font-bold hover:text-cyan-700 transition-colors py-2 border-b border-gray-50 dark:border-slate-800/50 flex items-center justify-between">
                       <span class="flex items-center gap-1.5"><span class="text-cyan-500">⚡</span> Simulasi Hemat EV</span>

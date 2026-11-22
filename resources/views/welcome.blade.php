@@ -544,17 +544,28 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4">
                     <button @click="$dispatch('open-lead-modal')" 
                             type="button"
-                            class="inline-flex items-center justify-center px-10 py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full font-black text-[13px] uppercase tracking-widest shadow-xl shadow-emerald-600/30 hover:-translate-y-1 transition-all gap-2">
+                            class="inline-flex items-center justify-center px-8 sm:px-10 py-3.5 sm:py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full font-black text-[12px] sm:text-[13px] uppercase tracking-widest shadow-xl shadow-emerald-600/30 hover:-translate-y-1 transition-all gap-2">
                         <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                        <span>Klaim Promo & DP Ringan</span>
+                        <span>Klaim Promo & DP</span>
                     </button>
                     <a :href="'/car/' + cars[current].slug" 
-                       class="inline-flex items-center justify-center px-10 py-4 bg-white/10 backdrop-blur-md text-white border border-white/30 rounded-full font-bold text-[13px] uppercase tracking-widest hover:bg-white/20 transition-all">
+                       class="inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 bg-white/10 backdrop-blur-md text-white border border-white/30 rounded-full font-bold text-[12px] sm:text-[13px] uppercase tracking-widest hover:bg-white/20 transition-all">
                         Lihat Detail Unit
                     </a>
+                    <a href="#motion-showcase" 
+                       class="inline-flex items-center justify-center px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-cyan-500/25 via-blue-600/30 to-indigo-600/25 hover:from-cyan-500/35 hover:to-indigo-600/35 text-cyan-300 border border-cyan-400/50 rounded-full font-black text-[12px] sm:text-[13px] uppercase tracking-widest backdrop-blur-md shadow-lg shadow-cyan-500/20 hover:-translate-y-1 transition-all gap-2">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                        <span>⚡ Motion Lab (60 FPS)</span>
+                    </a>
+                    <button @click="$dispatch('open-motion-reel')" 
+                            type="button" 
+                            class="inline-flex items-center justify-center px-5 sm:px-6 py-3.5 sm:py-4 bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 rounded-full font-bold text-[12px] sm:text-[13px] uppercase tracking-widest hover:border-cyan-400/50 transition-all gap-2">
+                        <svg class="w-3.5 h-3.5 text-rose-400 animate-pulse" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        <span>Motion Reel (60s)</span>
+                    </button>
                 </div>
 
                 <!-- Slide Indicators (Classic Morphing Pills) -->
@@ -732,6 +743,9 @@
             </div>
         </div>
     </section>
+
+    <!-- ⚡ Interactive Cinematic Motion Graphic Lab (60 FPS HUD & Telemetry) -->
+    <x-motion-showcase :cars="$cars" />
 
     <!-- 360 Virtual Car Exterior Viewer -->
     <x-car-viewer-360 :cars="$cars" />
