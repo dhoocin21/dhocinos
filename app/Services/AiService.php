@@ -521,158 +521,95 @@ Format:
   }
 ]";
 
-        if (!empty($apiKey) && $provider !== 'disabled') {
-            try {
-                $rawText = '';
+        if (empty($apiKey) || $provider === 'disabled') {
+            throw new \Exception('API Key AI belum dikonfigurasi. Silakan masukkan API Key Google Gemini di menu Pengaturan Sistem terlebih dahulu.');
+        }
 
-                if ($provider === 'gemini') {
-                    $modelName = Setting::get('ai_model') ?: 'gemini-1.5-flash';
-                    $payload = [
-                        'contents' => [
+        $rawText = '';
+        $apiError = null;
+
+        if ($provider === 'gemini') {
+            $modelName = Setting::get('ai_model') ?: 'gemini-2.5-flash';
+            if (in_array($modelName, ['gemini-1.5-flash', 'gemini-1.5-pro', 'gemini-pro-vision'], true)) {
+                $modelName = 'gemini-2.5-flash';
+            }
+
+            $payload = [
+                'contents' => [
+                    [
+                        'parts' => [
+                            ['text' => $prompt],
                             [
-                                'parts' => [
-                                    ['text' => $prompt],
-                                    [
-                                        'inlineData' => [
-                                            'mimeType' => $mimeType,
-                                            'data' => $base64,
-                                        ]
-                                    ]
+                                'inlineData' => [
+                                    'mimeType' => $mimeType,
+                                    'data' => $base64,
                                 ]
                             ]
-                        ],
-                        'generationConfig' => [
-                            'temperature' => 0.1,
-                            'maxOutputTokens' => 3000,
                         ]
-                    ];
+                    ]
+                ],
+                'generationConfig' => [
+                    'temperature' => 0.1,
+                    'maxOutputTokens' => 8192,
+                    'responseMimeType' => 'application/json',
+                ]
+            ];
 
-                    $response = Http::timeout(45)->post("https://generativelanguage.googleapis.com/v1beta/models/{$modelName}:generateContent?key={$apiKey}", $payload);
-                    if ($response->successful()) {
-                        $rawText = $response->json('candidates.0.content.parts.0.text');
-                    } else {
-                        Log::error("AiService: Gemini Vision failed: " . $response->body());
-                    }
+            $response = Http::timeout(60)->post("https://generativelanguage.googleapis.com/v1beta/models/{$modelName}:generateContent?key={$apiKey}", $payload);
+            if ($response->successful()) {
+                $rawText = $response->json('candidates.0.content.parts.0.text') ?? '';
+            } else {
+                $apiError = $response->json('error.message') ?? $response->body();
+                Log::error("AiService: Gemini Vision failed ({$response->status()}): " . $response->body());
+            }
 
-                } elseif ($provider === 'openrouter') {
-                    $model = Setting::get('ai_model') ?: 'google/gemini-flash-1.5';
-                    $dataUrl = "data:{$mimeType};base64,{$base64}";
+        } elseif ($provider === 'openrouter') {
+            $model = Setting::get('ai_model') ?: 'google/gemini-2.0-flash-001';
+            $dataUrl = "data:{$mimeType};base64,{$base64}";
 
-                    $response = Http::withHeaders([
-                        'Authorization' => "Bearer {$apiKey}",
-                        'Content-Type' => 'application/json',
-                    ])->timeout(45)->post('https://openrouter.ai/api/v1/chat/completions', [
-                        'model' => $model,
-                        'messages' => [
-                            [
-                                'role' => 'user',
-                                'content' => [
-                                    ['type' => 'text', 'text' => $prompt],
-                                    ['type' => 'image_url', 'image_url' => ['url' => $dataUrl]]
-                                ]
-                            ]
-                        ],
-                        'temperature' => 0.1,
-                    ]);
+            $response = Http::withHeaders([
+                'Authorization' => "Bearer {$apiKey}",
+                'Content-Type' => 'application/json',
+            ])->timeout(60)->post('https://openrouter.ai/api/v1/chat/completions', [
+                'model' => $model,
+                'messages' => [
+                    [
+                        'role' => 'user',
+                        'content' => [
+                            ['type' => 'text', 'text' => $prompt],
+                            ['type' => 'image_url', 'image_url' => ['url' => $dataUrl]]
+                        ]
+                    ]
+                ],
+                'temperature' => 0.1,
+            ]);
 
-                    if ($response->successful()) {
-                        $rawText = $response->json('choices.0.message.content');
-                    } else {
-                        Log::error("AiService: OpenRouter Vision failed: " . $response->body());
-                    }
-                }
+            if ($response->successful()) {
+                $rawText = $response->json('choices.0.message.content') ?? '';
+            } else {
+                $apiError = $response->json('error.message') ?? $response->body();
+                Log::error("AiService: OpenRouter Vision failed ({$response->status()}): " . $response->body());
+            }
+        } else {
+            throw new \Exception("Provider AI [{$provider}] tidak mendukung pembacaan gambar (Vision). Gunakan Google Gemini atau OpenRouter.");
+        }
 
-                if (!empty($rawText)) {
-                    $cleaned = trim($rawText);
-                    if (preg_match('/\[\s*\{.*\}\s*\]/s', $cleaned, $matches)) {
-                        $cleaned = $matches[0];
-                    }
-                    $decoded = json_decode($cleaned, true);
-                    if (is_array($decoded) && !empty($decoded)) {
-                        return $decoded;
-                    }
-                }
-            } catch (\Exception $e) {
-                Log::warning("AiService Vision extraction error: " . $e->getMessage());
+        if ($apiError !== null) {
+            throw new \Exception("Gagal memanggil AI Vision ({$provider}): " . \Illuminate\Support\Str::limit($apiError, 200));
+        }
+
+        if (!empty($rawText)) {
+            $cleaned = trim($rawText);
+            if (preg_match('/\[\s*\{.*\}\s*\]/s', $cleaned, $matches)) {
+                $cleaned = $matches[0];
+            }
+            $decoded = json_decode($cleaned, true);
+            if (is_array($decoded) && !empty($decoded)) {
+                return $decoded;
             }
         }
 
-        // Smart Local Fallback: Extract from known standard Hyundai Gowa brochure dictionary
-        return [
-            ['name' => 'STARGAZER Cartenz', 'category' => 'MPV', 'price' => 245800000, 'variants' => [
-                ['name' => 'Trend MT', 'price' => 245800000],
-                ['name' => 'Trend IVT', 'price' => 260800000],
-                ['name' => 'Style IVT', 'price' => 275550000],
-                ['name' => 'Smart Non HSS IVT', 'price' => 289350000],
-                ['name' => 'Smart HSS IVT', 'price' => 299350000],
-                ['name' => 'Prime Non HSS IVT', 'price' => 312350000],
-                ['name' => 'Prime HSS IVT', 'price' => 322350000],
-            ]],
-            ['name' => 'STARGAZER Cartenz X', 'category' => 'MPV', 'price' => 354400000, 'variants' => [
-                ['name' => 'Style IVT', 'price' => 354400000],
-                ['name' => 'Prime Package IVT', 'price' => 389400000],
-            ]],
-            ['name' => 'STARGAZER', 'category' => 'MPV', 'price' => 260450000, 'variants' => [
-                ['name' => 'Active+ MT Steel Wheel', 'price' => 260450000],
-                ['name' => 'Active+ MT', 'price' => 262950000],
-                ['name' => 'Active+ IVT Steel Wheel', 'price' => 273800000],
-                ['name' => 'Active+ IVT', 'price' => 276300000],
-                ['name' => 'Essential MT', 'price' => 275050000],
-                ['name' => 'Essential IVT', 'price' => 286750000],
-            ]],
-            ['name' => 'CRETA', 'category' => 'SUV', 'price' => 312650000, 'variants' => [
-                ['name' => 'Active 1.5 MT', 'price' => 312650000],
-                ['name' => 'Trend 1.5 MT', 'price' => 345450000],
-                ['name' => 'Trend 1.5 IVT', 'price' => 366500000],
-                ['name' => 'Style 1.5 IVT', 'price' => 412200000],
-                ['name' => 'Prime 1.5 IVT 1 Tone', 'price' => 443350000],
-                ['name' => 'Alpha', 'price' => 459850000],
-            ]],
-            ['name' => 'CRETA N Line', 'category' => 'SUV', 'price' => 477850000, 'variants' => [
-                ['name' => 'N Line', 'price' => 477850000],
-                ['name' => 'Turbo', 'price' => 525850000],
-            ]],
-            ['name' => 'PALISADE', 'category' => 'SUV', 'price' => 952800000, 'variants' => [
-                ['name' => 'Prime', 'price' => 952800000],
-                ['name' => 'Signature', 'price' => 1098700000],
-                ['name' => 'Signature XRT', 'price' => 1127600000],
-                ['name' => 'Signature 4WD XRT', 'price' => 1268500000],
-            ]],
-            ['name' => 'The all-new PALISADE Hybrid', 'category' => 'HEV', 'price' => 1136600000, 'variants' => [
-                ['name' => 'Signature', 'price' => 1136600000],
-                ['name' => 'Calligraphy', 'price' => 1309400000],
-                ['name' => 'Calligraphy AWD', 'price' => 1396500000],
-            ]],
-            ['name' => 'SANTA FE HEV', 'category' => 'HEV', 'price' => 740500000, 'variants' => [
-                ['name' => 'G 2.5 6AT Prime', 'price' => 740500000],
-                ['name' => 'G 2.5 6AT Calligraphy', 'price' => 830000000],
-                ['name' => 'HEV Prime', 'price' => 832100000],
-                ['name' => 'HEV Calligraphy', 'price' => 919400000],
-                ['name' => 'HEV XRT', 'price' => 937100000],
-            ]],
-            ['name' => 'STARIA', 'category' => 'Luxury MPV', 'price' => 966700000, 'variants' => [
-                ['name' => '9 Seaters Signature', 'price' => 966700000],
-                ['name' => '7 Seaters Signature', 'price' => 1107500000],
-            ]],
-            ['name' => 'IONIQ 5', 'category' => 'EV', 'price' => 813500000, 'variants' => [
-                ['name' => 'Prime Standard Range', 'price' => 813500000],
-                ['name' => 'Prime Long Range', 'price' => 856500000],
-                ['name' => 'Signature Standard Range', 'price' => 878900000],
-                ['name' => 'Signature Long Range', 'price' => 930600000],
-            ]],
-            ['name' => 'KONA Electric', 'category' => 'EV', 'price' => 570250000, 'variants' => [
-                ['name' => 'Style', 'price' => 570250000],
-                ['name' => 'Prime Standard Range', 'price' => 588500000],
-                ['name' => 'Prime Long Range', 'price' => 639500000],
-                ['name' => 'Signature Standard Range', 'price' => 656650000],
-                ['name' => 'Signature Long Range', 'price' => 673550000],
-                ['name' => 'N Line', 'price' => 694550000],
-            ]],
-            ['name' => 'IONIQ 9', 'category' => 'EV', 'price' => 1547000000, 'variants' => [
-                ['name' => 'Calligraphy AWD 6P Swivel Seat', 'price' => 1547000000],
-                ['name' => 'Calligraphy AWD 6P Power Seat', 'price' => 1557000000],
-            ]],
-        ];
+        throw new \Exception('AI tidak mengembalikan data JSON pricelist yang valid dari gambar ini. Silakan coba lagi atau periksa kualitas gambar.');
     }
 
     /**
@@ -834,6 +771,155 @@ HTML;
             'category' => 'Tips',
             'excerpt' => $excerpt,
             'content' => $content,
+        ];
+    }
+
+    /**
+     * Fetch real-time most-searched Hyundai keywords in Indonesia via Google Suggest / Autocomplete.
+     */
+    public function fetchGoogleHyundaiTrendingKeywords(): array
+    {
+        $seeds = [
+            'harga hyundai ',
+            'hyundai surabaya ',
+            'promo hyundai ',
+            'mobil hyundai ',
+            'hyundai neira ',
+            'hyundai stargazer ',
+            'hyundai creta ',
+        ];
+
+        $noiseTerms = ['hillstate', 'sooper', 'engineering', 'heavy industries', 'elevator', 'rotem', 'shipbuilding'];
+        $collected = [];
+
+        foreach ($seeds as $seed) {
+            try {
+                $response = Http::timeout(6)
+                    ->withHeaders(['User-Agent' => 'Mozilla/5.0'])
+                    ->get('https://suggestqueries.google.com/complete/search', [
+                        'client' => 'firefox',
+                        'hl' => 'id',
+                        'gl' => 'id',
+                        'q' => $seed,
+                    ]);
+
+                if ($response->successful()) {
+                    $json = $response->json();
+                    if (is_array($json) && isset($json[1]) && is_array($json[1])) {
+                        foreach ($json[1] as $suggestion) {
+                            $kw = trim((string) $suggestion);
+                            $lower = strtolower($kw);
+                            $isNoise = false;
+                            foreach ($noiseTerms as $noise) {
+                                if (str_contains($lower, $noise)) {
+                                    $isNoise = true;
+                                    break;
+                                }
+                            }
+                            if (!$isNoise && $kw !== '' && !in_array($lower, array_map('strtolower', $collected), true)) {
+                                $collected[] = $kw;
+                            }
+                        }
+                    }
+                }
+            } catch (\Exception $e) {
+                Log::warning("AiService: Google Suggest failed for [{$seed}]: " . $e->getMessage());
+            }
+        }
+
+        return array_slice($collected, 0, 15);
+    }
+
+    /**
+     * Generate daily dynamic SEO meta_title, meta_description, and meta_keywords
+     * anchored on "Hyundai Surabaya" + top searched Google keywords.
+     */
+    public function generateDynamicSeoMeta(array $trendingKeywords = []): array
+    {
+        if (empty($trendingKeywords)) {
+            $trendingKeywords = $this->fetchGoogleHyundaiTrendingKeywords();
+        }
+
+        $year = date('Y');
+        $keywordsText = !empty($trendingKeywords)
+            ? implode(', ', $trendingKeywords)
+            : 'harga hyundai surabaya, promo hyundai neira ev, hyundai creta, stargazer cartenz, palisade hybrid';
+
+        $provider = Setting::get('ai_provider') ?: env('AI_DEFAULT_PROVIDER', 'gemini');
+        $apiKey = $this->resolveApiKey($provider);
+        $model = Setting::get('ai_model') ?: 'gemini-2.5-flash';
+
+        if (!empty($apiKey) && $provider !== 'disabled') {
+            $prompt = "Anda adalah pakar SEO Otomotif Google Indonesia untuk dealer resmi Hyundai Gowa HR Muhammad Surabaya (Sales: Nico 0813-3013-5013).
+Berikut adalah kata kunci yang paling banyak dicari di Google Indonesia hari ini:
+{$keywordsText}
+
+Buatlah metadata SEO harian untuk halaman utama website agar mudah naik peringkat di Google tanpa menghilangkan identitas utama 'Hyundai Surabaya'.
+ATURAN KETAT:
+1. meta_title: Maksimal 62 karakter, WAJIB mengandung kata 'Hyundai Surabaya' dan menyisipkan 1-2 kata kunci trending di atas + tahun {$year}.
+2. meta_description: Maksimal 155 karakter, persuasif, memuat promo/DP ringan/test drive dan kontak Nico 0813-3013-5013.
+3. meta_keywords: 8-12 kata kunci dipisah koma yang relevan dengan pencarian Surabaya & Jawa Timur.
+
+Balas HANYA dalam JSON valid tanpa markdown:
+{\"meta_title\": \"...\", \"meta_description\": \"...\", \"meta_keywords\": \"...\"}";
+
+            try {
+                $rawText = '';
+                if ($provider === 'gemini') {
+                    $modelName = in_array($model, ['gemini-1.5-flash', 'gemini-1.5-pro'], true) ? 'gemini-2.5-flash' : $model;
+                    $response = Http::timeout(20)->post("https://generativelanguage.googleapis.com/v1beta/models/{$modelName}:generateContent?key={$apiKey}", [
+                        'contents' => [['parts' => [['text' => $prompt]]]],
+                        'generationConfig' => [
+                            'temperature' => 0.4,
+                            'maxOutputTokens' => 512,
+                            'responseMimeType' => 'application/json',
+                        ],
+                    ]);
+                    if ($response->successful()) {
+                        $rawText = $response->json('candidates.0.content.parts.0.text') ?? '';
+                    }
+                } elseif ($provider === 'openrouter') {
+                    $openrouterModel = str_contains($model, '/') ? $model : 'google/gemini-2.0-flash-001';
+                    $response = Http::withHeaders([
+                        'Authorization' => "Bearer {$apiKey}",
+                        'Content-Type' => 'application/json',
+                    ])->timeout(20)->post('https://openrouter.ai/api/v1/chat/completions', [
+                        'model' => $openrouterModel,
+                        'messages' => [['role' => 'user', 'content' => $prompt]],
+                        'temperature' => 0.4,
+                    ]);
+                    if ($response->successful()) {
+                        $rawText = $response->json('choices.0.message.content') ?? '';
+                    }
+                }
+
+                if (!empty($rawText)) {
+                    $cleaned = trim(preg_replace('/^```(?:json)?|```$/m', '', $rawText));
+                    $decoded = json_decode($cleaned, true);
+                    if (is_array($decoded) && !empty($decoded['meta_title']) && !empty($decoded['meta_description'])) {
+                        return [
+                            'meta_title' => \Illuminate\Support\Str::limit(trim($decoded['meta_title']), 65, ''),
+                            'meta_description' => \Illuminate\Support\Str::limit(trim($decoded['meta_description']), 160, ''),
+                            'meta_keywords' => trim($decoded['meta_keywords'] ?? $keywordsText),
+                            'trending_keywords' => $trendingKeywords,
+                        ];
+                    }
+                }
+            } catch (\Exception $e) {
+                Log::warning("AiService generateDynamicSeoMeta fallback: " . $e->getMessage());
+            }
+        }
+
+        // Smart deterministic fallback using real Google Suggest keywords
+        $topKw = !empty($trendingKeywords[0]) ? ucwords($trendingKeywords[0]) : "Promo Hyundai Neira EV & Creta";
+        $title = \Illuminate\Support\Str::limit("{$topKw} - Hyundai Surabaya {$year} Resmi", 65, '');
+        $desc = "Info {$topKw} OTR Surabaya {$year}. DP ringan, bunga 0%, test drive gratis ke rumah & trade-in semua merek di Hyundai Gowa HR Muhammad (Nico 0813-3013-5013).";
+
+        return [
+            'meta_title' => $title,
+            'meta_description' => \Illuminate\Support\Str::limit($desc, 160, ''),
+            'meta_keywords' => $keywordsText,
+            'trending_keywords' => $trendingKeywords,
         ];
     }
 }

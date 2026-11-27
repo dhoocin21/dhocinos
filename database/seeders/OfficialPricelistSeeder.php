@@ -15,13 +15,37 @@ class OfficialPricelistSeeder extends Seeder
 
         $pricelist = [
             [
+                'name' => 'HYUNDAI NEIRA EV',
+                'slug' => 'hyundai-neira-ev',
+                'category' => 'EV',
+                'price' => 393000000,
+                'description' => 'Hyundai NEIRA EV (Prebooking) adalah SUV listrik keluarga 3 baris (6-Seater & 7-Seater) pertama yang dirancang khusus untuk Indonesia dan diproduksi lokal (TKDN ~80%). Hadir dengan baterai 42 kWh (jarak tempuh hingga 356 km) pada tipe Essential dan 51,4 kWh (jarak tempuh hingga ~490 km) pada tipe Style & Prime, dukungan DC Fast Charging hingga 100 kW, ground clearance 200 mm, layar instrumen 12,3 inci, audio Bose, serta konektivitas Hyundai Bluelink dan jaminan Resale Value Guarantee (RVG) 70%.',
+                'features' => [
+                    'Baterai 42 kWh (Essential) & 51,4 kWh (Style/Prime)',
+                    'DC Fast Charging hingga 100 kW (10-80%)',
+                    'Konfigurasi 6-Seater (Captain Seat) & 7-Seater',
+                    'Ground Clearance 200 mm',
+                    'Layar Instrumen 12,3 Inci & Bose Audio',
+                    'Hyundai Bluelink & Blind-Spot View Monitor',
+                    'Battery Life Time Warranty & RVG 70%',
+                    'Gratis Service Berkala 3+1 Th / 6.000 km',
+                ],
+                'variants' => [
+                    ['name' => 'Essential 7P', 'price' => 393000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 42 kWh (356 km)'],
+                    ['name' => 'Style 7P', 'price' => 413000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 51,4 kWh (~490 km)'],
+                    ['name' => 'Style 6P', 'price' => 418000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 51,4 kWh (~490 km)'],
+                    ['name' => 'Prime 7P', 'price' => 453000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 51,4 kWh (~490 km)'],
+                    ['name' => 'Prime 6P', 'price' => 458000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 51,4 kWh (~490 km)'],
+                ],
+            ],
+            [
                 'name' => 'STARGAZER Cartenz',
                 'slug' => 'stargazer-cartenz',
                 'category' => 'MPV',
                 'price' => 245800000,
                 'variants' => [
-                    ['name' => 'Trend MT', 'price' => 245800000, 'transmission' => 'Manual 6-Speed', 'engine' => 'Smartstream 1.5L MPI'],
-                    ['name' => 'Trend IVT', 'price' => 260800000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
+                    ['name' => 'Trend+ MT', 'price' => 245800000, 'transmission' => 'Manual 6-Speed', 'engine' => 'Smartstream 1.5L MPI'],
+                    ['name' => 'Trend+ IVT', 'price' => 260800000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
                     ['name' => 'Style IVT', 'price' => 275550000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
                     ['name' => 'Smart Non HSS IVT', 'price' => 289350000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
                     ['name' => 'Smart HSS IVT', 'price' => 299350000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
@@ -35,8 +59,8 @@ class OfficialPricelistSeeder extends Seeder
                 'category' => 'Crossover',
                 'price' => 354400000,
                 'variants' => [
-                    ['name' => 'Style IVT', 'price' => 354400000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
-                    ['name' => 'Prime Package IVT', 'price' => 389400000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
+                    ['name' => 'Style', 'price' => 354400000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
+                    ['name' => 'Prime Package', 'price' => 389400000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
                 ],
             ],
             [
@@ -57,10 +81,10 @@ class OfficialPricelistSeeder extends Seeder
                 'name' => 'IONIQ 9',
                 'slug' => 'ioniq-9',
                 'category' => 'EV',
-                'price' => 1547000000,
+                'price' => 1556000000,
                 'variants' => [
-                    ['name' => 'Calligraphy AWD 6P Swivel Seat', 'price' => 1547000000, 'transmission' => 'Dual Motor AWD', 'engine' => 'Electric 110.3 kWh Battery'],
-                    ['name' => 'Calligraphy AWD 6P Power Seat', 'price' => 1557000000, 'transmission' => 'Dual Motor AWD', 'engine' => 'Electric 110.3 kWh Battery'],
+                    ['name' => 'Calligraphy AWD 6P Swivel Seat', 'price' => 1556000000, 'transmission' => 'Dual Motor AWD', 'engine' => 'Electric 110.3 kWh Battery'],
+                    ['name' => 'Calligraphy AWD 6P Power Seat', 'price' => 1566000000, 'transmission' => 'Dual Motor AWD', 'engine' => 'Electric 110.3 kWh Battery'],
                 ],
             ],
             [
@@ -69,11 +93,11 @@ class OfficialPricelistSeeder extends Seeder
                 'category' => 'SUV',
                 'price' => 312650000,
                 'variants' => [
-                    ['name' => 'Active 1.5 MT', 'price' => 312650000, 'transmission' => 'Manual 6-Speed', 'engine' => 'Smartstream 1.5L MPI'],
-                    ['name' => 'Trend 1.5 MT', 'price' => 345450000, 'transmission' => 'Manual 6-Speed', 'engine' => 'Smartstream 1.5L MPI'],
-                    ['name' => 'Trend 1.5 IVT', 'price' => 366500000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
-                    ['name' => 'Style 1.5 IVT', 'price' => 412200000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
-                    ['name' => 'Prime 1.5 IVT 1 Tone', 'price' => 443350000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
+                    ['name' => 'Active MT', 'price' => 312650000, 'transmission' => 'Manual 6-Speed', 'engine' => 'Smartstream 1.5L MPI'],
+                    ['name' => 'Trend MT', 'price' => 345450000, 'transmission' => 'Manual 6-Speed', 'engine' => 'Smartstream 1.5L MPI'],
+                    ['name' => 'Trend IVT', 'price' => 366500000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
+                    ['name' => 'Style IVT', 'price' => 412200000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
+                    ['name' => 'Prime IVT', 'price' => 443350000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
                     ['name' => 'Alpha', 'price' => 459850000, 'transmission' => 'IVT', 'engine' => 'Smartstream 1.5L MPI'],
                 ],
             ],
@@ -84,7 +108,7 @@ class OfficialPricelistSeeder extends Seeder
                 'price' => 477850000,
                 'variants' => [
                     ['name' => 'N Line', 'price' => 477850000, 'transmission' => 'Dual Clutch / IVT', 'engine' => '1.5 Turbo GDI'],
-                    ['name' => 'Turbo', 'price' => 525850000, 'transmission' => 'DCT 7-Speed', 'engine' => '1.5 Turbo GDI'],
+                    ['name' => 'N Line Turbo', 'price' => 525850000, 'transmission' => 'DCT 7-Speed', 'engine' => '1.5 Turbo GDI'],
                 ],
             ],
             [
@@ -103,11 +127,11 @@ class OfficialPricelistSeeder extends Seeder
                 'name' => 'The all-new PALISADE Hybrid',
                 'slug' => 'all-new-palisade-hybrid',
                 'category' => 'HEV',
-                'price' => 1136600000,
+                'price' => 1141700000,
                 'variants' => [
-                    ['name' => 'Signature', 'price' => 1136600000, 'transmission' => 'Automatic Hybrid 6-Speed', 'engine' => 'Smartstream G2.5T Turbo Hybrid (262 PS)'],
-                    ['name' => 'Calligraphy', 'price' => 1309400000, 'transmission' => 'Automatic Hybrid 6-Speed', 'engine' => 'Smartstream G2.5T Turbo Hybrid (262 PS)'],
-                    ['name' => 'Calligraphy AWD', 'price' => 1396500000, 'transmission' => 'HTRAC AWD Hybrid 6-Speed', 'engine' => 'Smartstream G2.5T Turbo Hybrid AWD (262 PS)'],
+                    ['name' => 'Signature', 'price' => 1141700000, 'transmission' => 'Automatic Hybrid 6-Speed', 'engine' => 'Smartstream G2.5T Turbo Hybrid (262 PS)'],
+                    ['name' => 'Calligraphy', 'price' => 1328700000, 'transmission' => 'Automatic Hybrid 6-Speed', 'engine' => 'Smartstream G2.5T Turbo Hybrid (262 PS)'],
+                    ['name' => 'Calligraphy AWD', 'price' => 1415700000, 'transmission' => 'HTRAC AWD Hybrid 6-Speed', 'engine' => 'Smartstream G2.5T Turbo Hybrid AWD (262 PS)'],
                 ],
             ],
             [
@@ -116,21 +140,21 @@ class OfficialPricelistSeeder extends Seeder
                 'category' => 'HEV',
                 'price' => 740500000,
                 'variants' => [
-                    ['name' => 'G 2.5 8AT Prime', 'price' => 740500000, 'transmission' => 'Automatic 8-Speed', 'engine' => 'Smartstream 2.5L GDi'],
-                    ['name' => 'G 2.5 8AT Calligraphy', 'price' => 830000000, 'transmission' => 'Automatic 8-Speed', 'engine' => 'Smartstream 2.5L GDi'],
+                    ['name' => 'Prime G 2.5', 'price' => 740500000, 'transmission' => 'Automatic 8-Speed', 'engine' => 'Smartstream 2.5L GDi'],
+                    ['name' => 'Calligraphy G 2.5', 'price' => 830000000, 'transmission' => 'Automatic 8-Speed', 'engine' => 'Smartstream 2.5L GDi'],
                     ['name' => 'HEV Prime', 'price' => 832100000, 'transmission' => 'Hybrid Automatic', 'engine' => '1.6T-GDi Hybrid'],
                     ['name' => 'HEV Calligraphy', 'price' => 919400000, 'transmission' => 'Hybrid Automatic', 'engine' => '1.6T-GDi Hybrid'],
-                    ['name' => 'HEV XRT', 'price' => 937100000, 'transmission' => 'Hybrid AWD', 'engine' => '1.6T-GDi Hybrid'],
+                    ['name' => 'HEV Call XRT', 'price' => 937100000, 'transmission' => 'Hybrid AWD', 'engine' => '1.6T-GDi Hybrid'],
                 ],
             ],
             [
                 'name' => 'The new STARIA',
                 'slug' => 'staria',
                 'category' => 'Luxury MPV',
-                'price' => 966700000,
+                'price' => 1332000000,
                 'variants' => [
-                    ['name' => '9 Seaters Signature', 'price' => 966700000, 'transmission' => 'Automatic 8-Speed', 'engine' => '2.2 CRDi Diesel'],
-                    ['name' => '7 Seaters Signature', 'price' => 1107500000, 'transmission' => 'Automatic 8-Speed', 'engine' => '2.2 CRDi Diesel'],
+                    ['name' => 'VIP 1.6T HEV', 'price' => 1332000000, 'transmission' => 'Automatic Hybrid 6-Speed', 'engine' => '1.6T-GDi Hybrid'],
+                    ['name' => 'VIP EV', 'price' => 1531000000, 'transmission' => 'Single Speed', 'engine' => 'Electric Vehicle'],
                 ],
             ],
             [
@@ -139,10 +163,10 @@ class OfficialPricelistSeeder extends Seeder
                 'category' => 'EV',
                 'price' => 813500000,
                 'variants' => [
-                    ['name' => 'Prime Standard Range', 'price' => 813500000, 'transmission' => 'Single Speed', 'engine' => 'Electric 58 kWh (384 km)'],
-                    ['name' => 'Prime Long Range', 'price' => 856500000, 'transmission' => 'Single Speed', 'engine' => 'Electric 72.6 kWh (481 km)'],
-                    ['name' => 'Signature Standard Range', 'price' => 878900000, 'transmission' => 'Single Speed', 'engine' => 'Electric 58 kWh (384 km)'],
-                    ['name' => 'Signature Long Range', 'price' => 930600000, 'transmission' => 'Single Speed', 'engine' => 'Electric 72.6 kWh (481 km)'],
+                    ['name' => 'Prime Regular', 'price' => 813500000, 'transmission' => 'Single Speed', 'engine' => 'Electric 58 kWh (384 km)'],
+                    ['name' => 'Prime Extended', 'price' => 856500000, 'transmission' => 'Single Speed', 'engine' => 'Electric 72.6 kWh (481 km)'],
+                    ['name' => 'Signature Regular', 'price' => 878900000, 'transmission' => 'Single Speed', 'engine' => 'Electric 58 kWh (384 km)'],
+                    ['name' => 'Signature Extended', 'price' => 930600000, 'transmission' => 'Single Speed', 'engine' => 'Electric 72.6 kWh (481 km)'],
                 ],
             ],
             [
@@ -177,8 +201,8 @@ class OfficialPricelistSeeder extends Seeder
                     'slug' => $item['slug'],
                     'category' => $item['category'],
                     'price' => $item['price'],
-                    'description' => "Unit resmi {$item['name']} OTR Surabaya dengan garansi resmi dan penawaran terbaik.",
-                    'features' => ['Hyundai SmartSense', 'Wireless Charger', 'Touchscreen Infotainment'],
+                    'description' => $item['description'] ?? "Unit resmi {$item['name']} OTR Surabaya dengan garansi resmi dan penawaran terbaik.",
+                    'features' => $item['features'] ?? ['Hyundai SmartSense', 'Wireless Charger', 'Touchscreen Infotainment'],
                     'variants' => $item['variants'],
                     'is_available' => true,
                 ]);

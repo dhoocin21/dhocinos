@@ -56,6 +56,8 @@ class LandingPageController extends Controller
     public function pricelist()
     {
         $orderedSlugs = [
+            'hyundai-neira-ev',
+            'neira-ev',
             'stargazer-cartenz',
             'stargazer-cartenz-x',
             'stargazer',

@@ -127,7 +127,7 @@ class SystemSettings extends Page
             'motion_reel_duration_per_scene' => (int) Setting::get('motion_reel_duration_per_scene', 6),
             'motion_reel_scenes' => $savedScenes,
             'ai_provider' => Setting::get('ai_provider', 'gemini'),
-            'ai_model' => Setting::get('ai_model', 'gemini-1.5-flash'),
+            'ai_model' => Setting::get('ai_model', 'gemini-2.5-flash'),
             'ai_api_key' => $decryptedKey,
             'ai_system_prompt' => Setting::get('ai_system_prompt', 'Anda adalah Sales Consultant AI resmi dari Hyundai Gowa Surabaya (Nico - 0813-3013-5013). Berikan jawaban yang ramah, profesional, dan meyakinkan tentang spesifikasi mobil, promo OTR Surabaya, estimasi DP dan cicilan kredit, serta arahkan calon pembeli untuk Booking Test Drive atau chat WhatsApp Sales.'),
             'google_ads_id' => Setting::get('google_ads_id', ''),
@@ -148,6 +148,7 @@ class SystemSettings extends Page
             'auto_pilot_frequency' => Setting::get('auto_pilot_frequency', 'daily'),
             'auto_pilot_sync_official' => (bool) Setting::get('auto_pilot_sync_official', true),
             'auto_pilot_generate_ai' => (bool) Setting::get('auto_pilot_generate_ai', true),
+            'auto_pilot_dynamic_meta' => (bool) Setting::get('auto_pilot_dynamic_meta', true),
         ]);
     }
 
@@ -206,15 +207,15 @@ class SystemSettings extends Page
                             ->label('Pilihan AI Provider')
                             ->options([
                                 'openrouter' => 'OpenRouter (Llama 3, Qwen, DeepSeek, Mistral)',
-                                'gemini' => 'Google Gemini (Gemini 1.5 Flash / Pro)',
+                                'gemini' => 'Google Gemini (Gemini 2.5 Flash / 2.0 Flash)',
                                 'disabled' => 'Nonaktifkan AI',
                             ])
                             ->required()
                             ->reactive(),
                         TextInput::make('ai_model')
                             ->label('Model AI')
-                            ->placeholder('Contoh: gemini-1.5-flash atau openrouter/free')
-                            ->helperText('Untuk Gemini: gemini-1.5-flash | Untuk OpenRouter: openrouter/free atau meta-llama/llama-3-8b-instruct')
+                            ->placeholder('Contoh: gemini-2.5-flash atau openrouter/free')
+                            ->helperText('Untuk Gemini: gemini-2.5-flash | Untuk OpenRouter: openrouter/free atau google/gemini-2.0-flash-001')
                             ->required(fn ($get) => $get('ai_provider') !== 'disabled')
                             ->visible(fn ($get) => $get('ai_provider') !== 'disabled'),
                         TextInput::make('ai_api_key')
@@ -458,6 +459,13 @@ class SystemSettings extends Page
                             ->helperText('AI Gemini otomatis menyusun komparasi & promo lokal')
                             ->visible(fn ($get) => (bool) $get('auto_pilot_enabled'))
                             ->columnSpan(1),
+
+                        \Filament\Forms\Components\Toggle::make('auto_pilot_dynamic_meta')
+                            ->label('Judul SEO Harian Dinamis (Riset Google)')
+                            ->default(true)
+                            ->helperText('Otomatis memperbarui Meta Title & Keywords harian berdasarkan kata kunci Hyundai yang paling banyak dicari di Google Indonesia')
+                            ->visible(fn ($get) => (bool) $get('auto_pilot_enabled'))
+                            ->columnSpanFull(),
 
                         \Filament\Forms\Components\Placeholder::make('auto_pilot_status')
                             ->label('Status Terakhir Auto-Pilot')

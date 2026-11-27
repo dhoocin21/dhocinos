@@ -96,78 +96,63 @@ class PricelistManager extends Page
     public function loadOfficialBrochureData(): void
     {
         $officialData = [
+            ['name' => 'HYUNDAI NEIRA EV', 'category' => 'EV', 'price' => 393000000, 'variants' => [
+                ['name' => 'Essential 7P', 'price' => 393000000],
+                ['name' => 'Style 7P', 'price' => 413000000],
+                ['name' => 'Style 6P', 'price' => 418000000],
+                ['name' => 'Prime 7P', 'price' => 453000000],
+                ['name' => 'Prime 6P', 'price' => 458000000],
+            ]],
             ['name' => 'STARGAZER Cartenz', 'category' => 'MPV', 'price' => 245800000, 'variants' => [
-                ['name' => 'Trend MT', 'price' => 245800000],
-                ['name' => 'Trend IVT', 'price' => 260800000],
+                ['name' => 'Trend+ MT', 'price' => 245800000],
+                ['name' => 'Trend+ IVT', 'price' => 260800000],
                 ['name' => 'Style IVT', 'price' => 275550000],
                 ['name' => 'Smart Non HSS IVT', 'price' => 289350000],
                 ['name' => 'Smart HSS IVT', 'price' => 299350000],
                 ['name' => 'Prime Non HSS IVT', 'price' => 312350000],
                 ['name' => 'Prime HSS IVT', 'price' => 322350000],
             ]],
-            ['name' => 'STARGAZER Cartenz X', 'category' => 'MPV', 'price' => 354400000, 'variants' => [
-                ['name' => 'Style IVT', 'price' => 354400000],
-                ['name' => 'Prime Package IVT', 'price' => 389400000],
-            ]],
-            ['name' => 'STARGAZER', 'category' => 'MPV', 'price' => 260450000, 'variants' => [
-                ['name' => 'Active+ MT Steel Wheel', 'price' => 260450000],
-                ['name' => 'Active+ MT', 'price' => 262950000],
-                ['name' => 'Active+ IVT Steel Wheel', 'price' => 273800000],
-                ['name' => 'Active+ IVT', 'price' => 276300000],
-                ['name' => 'Essential MT', 'price' => 275050000],
-                ['name' => 'Essential IVT', 'price' => 286750000],
+            ['name' => 'STARGAZER Cartenz X', 'category' => 'Crossover', 'price' => 354400000, 'variants' => [
+                ['name' => 'Style', 'price' => 354400000],
+                ['name' => 'Prime Package', 'price' => 389400000],
             ]],
             ['name' => 'CRETA', 'category' => 'SUV', 'price' => 312650000, 'variants' => [
-                ['name' => 'Active 1.5 MT', 'price' => 312650000],
-                ['name' => 'Trend 1.5 MT', 'price' => 345450000],
-                ['name' => 'Trend 1.5 IVT', 'price' => 366500000],
-                ['name' => 'Style 1.5 IVT', 'price' => 412200000],
-                ['name' => 'Prime 1.5 IVT 1 Tone', 'price' => 443350000],
+                ['name' => 'Active MT', 'price' => 312650000],
+                ['name' => 'Trend MT', 'price' => 345450000],
+                ['name' => 'Trend IVT', 'price' => 366500000],
+                ['name' => 'Style IVT', 'price' => 412200000],
+                ['name' => 'Prime IVT', 'price' => 443350000],
                 ['name' => 'Alpha', 'price' => 459850000],
             ]],
             ['name' => 'CRETA N Line', 'category' => 'SUV', 'price' => 477850000, 'variants' => [
                 ['name' => 'N Line', 'price' => 477850000],
-                ['name' => 'Turbo', 'price' => 525850000],
+                ['name' => 'N Line Turbo', 'price' => 525850000],
             ]],
-            ['name' => 'PALISADE', 'category' => 'SUV', 'price' => 952800000, 'variants' => [
-                ['name' => 'Prime', 'price' => 952800000],
-                ['name' => 'Signature', 'price' => 1098700000],
-                ['name' => 'Signature XRT', 'price' => 1127600000],
-                ['name' => 'Signature 4WD XRT', 'price' => 1268500000],
+            ['name' => 'The all-new PALISADE Hybrid', 'category' => 'HEV', 'price' => 1141700000, 'variants' => [
+                ['name' => 'Signature', 'price' => 1141700000],
+                ['name' => 'Calligraphy', 'price' => 1328700000],
+                ['name' => 'Calligraphy AWD', 'price' => 1415700000],
             ]],
-            ['name' => 'The all-new PALISADE Hybrid', 'category' => 'HEV', 'price' => 1136600000, 'variants' => [
-                ['name' => 'Signature', 'price' => 1136600000],
-                ['name' => 'Calligraphy', 'price' => 1309400000],
-                ['name' => 'Calligraphy AWD', 'price' => 1396500000],
-            ]],
-            ['name' => 'SANTA FE HEV', 'category' => 'HEV', 'price' => 740500000, 'variants' => [
-                ['name' => 'G 2.5 6AT Prime', 'price' => 740500000],
-                ['name' => 'G 2.5 6AT Calligraphy', 'price' => 830000000],
+            ['name' => 'The all-new SANTA FE', 'category' => 'HEV', 'price' => 740500000, 'variants' => [
+                ['name' => 'Prime G 2.5', 'price' => 740500000],
+                ['name' => 'Calligraphy G 2.5', 'price' => 830000000],
                 ['name' => 'HEV Prime', 'price' => 832100000],
                 ['name' => 'HEV Calligraphy', 'price' => 919400000],
-                ['name' => 'HEV XRT', 'price' => 937100000],
+                ['name' => 'HEV Call XRT', 'price' => 937100000],
             ]],
-            ['name' => 'STARIA', 'category' => 'Luxury MPV', 'price' => 966700000, 'variants' => [
-                ['name' => '9 Seaters Signature', 'price' => 966700000],
-                ['name' => '7 Seaters Signature', 'price' => 1107500000],
+            ['name' => 'The new STARIA', 'category' => 'Luxury MPV', 'price' => 1332000000, 'variants' => [
+                ['name' => 'VIP 1.6T HEV', 'price' => 1332000000],
+                ['name' => 'VIP EV', 'price' => 1531000000],
             ]],
             ['name' => 'IONIQ 5', 'category' => 'EV', 'price' => 813500000, 'variants' => [
-                ['name' => 'Prime Standard Range', 'price' => 813500000],
-                ['name' => 'Prime Long Range', 'price' => 856500000],
-                ['name' => 'Signature Standard Range', 'price' => 878900000],
-                ['name' => 'Signature Long Range', 'price' => 930600000],
+                ['name' => 'Prime Regular', 'price' => 813500000],
+                ['name' => 'Prime Extended', 'price' => 856500000],
+                ['name' => 'Signature Regular', 'price' => 878900000],
+                ['name' => 'Signature Extended', 'price' => 930600000],
             ]],
-            ['name' => 'KONA Electric', 'category' => 'EV', 'price' => 570250000, 'variants' => [
-                ['name' => 'Style', 'price' => 570250000],
-                ['name' => 'Prime Standard Range', 'price' => 588500000],
-                ['name' => 'Prime Long Range', 'price' => 639500000],
-                ['name' => 'Signature Standard Range', 'price' => 656650000],
-                ['name' => 'Signature Long Range', 'price' => 673550000],
-                ['name' => 'N Line', 'price' => 694550000],
-            ]],
-            ['name' => 'IONIQ 9', 'category' => 'EV', 'price' => 1547000000, 'variants' => [
-                ['name' => 'Calligraphy AWD 6P Swivel Seat', 'price' => 1547000000],
-                ['name' => 'Calligraphy AWD 6P Power Seat', 'price' => 1557000000],
+            ['name' => 'IONIQ 9', 'category' => 'EV', 'price' => 1556000000, 'variants' => [
+                ['name' => 'Calligraphy AWD 6P Swivel Seat', 'price' => 1556000000],
+                ['name' => 'Calligraphy AWD 6P Power Seat', 'price' => 1566000000],
             ]],
         ];
 
@@ -304,13 +289,29 @@ class PricelistManager extends Page
             if ($purePalisade) return $purePalisade;
         }
 
-        // 6. Santa Fe
+        // 6. Santa Fe, Staria, Ioniq, Kona, Neira (handle "(EV)", "(PREBOOKING)", "NEW", "ALL NEW" suffixes/prefixes)
         if (stripos($name, 'Santa Fe') !== false) {
             return Car::where('name', 'LIKE', '%Santa Fe%')->first();
         }
+        if (stripos($name, 'Staria') !== false) {
+            return Car::where('name', 'LIKE', '%Staria%')->first();
+        }
+        if (stripos($name, 'Ioniq 9') !== false) {
+            return Car::where('name', 'LIKE', '%IONIQ 9%')->first();
+        }
+        if (stripos($name, 'Ioniq 5') !== false) {
+            return Car::where('name', 'LIKE', '%IONIQ 5%')->first();
+        }
+        if (stripos($name, 'Kona') !== false) {
+            return Car::where('name', 'LIKE', '%KONA%')->first();
+        }
+        if (stripos($name, 'Neira') !== false) {
+            return Car::where('name', 'LIKE', '%Neira%')->first();
+        }
 
-        // 7. General fallback
-        return Car::where('name', 'LIKE', '%' . $name . '%')->first();
+        // 7. General fallback (strip parenthetical tags like (EV), (PREBOOKING))
+        $normalized = trim(preg_replace('/\([^)]*\)/', '', $name));
+        return Car::where('name', 'LIKE', '%' . $normalized . '%')->first();
     }
 
     /**

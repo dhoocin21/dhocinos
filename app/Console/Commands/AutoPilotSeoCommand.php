@@ -78,11 +78,35 @@ class AutoPilotSeoCommand extends Command
             }
         }
 
-        // 2. Terbitkan Artikel SEO Baru Menggunakan AI Engine
+        // 2. Perbarui Judul & Meta SEO Harian berdasarkan kata kunci Google yang paling banyak dicari
+        $trendingKeywords = [];
+        $dynamicMeta = (bool) Setting::get('auto_pilot_dynamic_meta', true);
+        if ($dynamicMeta) {
+            $this->info("2. Mengambil kata kunci trending Google Indonesia & memperbarui Meta SEO harian...");
+            try {
+                $trendingKeywords = $aiService->fetchGoogleHyundaiTrendingKeywords();
+                $meta = $aiService->generateDynamicSeoMeta($trendingKeywords);
+
+                Setting::updateOrCreate(['key' => 'meta_title'], ['value' => $meta['meta_title']]);
+                Setting::updateOrCreate(['key' => 'meta_description'], ['value' => $meta['meta_description']]);
+                Setting::updateOrCreate(['key' => 'meta_keywords'], ['value' => $meta['meta_keywords']]);
+                Setting::updateOrCreate(['key' => 'auto_pilot_last_keywords'], ['value' => implode(', ', array_slice($trendingKeywords, 0, 8))]);
+
+                $this->info("   - Meta Title Baru: {$meta['meta_title']}");
+            } catch (\Exception $e) {
+                $this->warn("   - Gagal memperbarui Meta SEO dinamis: " . $e->getMessage());
+                Log::warning("AutoPilot: Gagal update dynamic SEO meta: " . $e->getMessage());
+            }
+        }
+
+        // 3. Terbitkan Artikel SEO Baru Menggunakan AI Engine
         $generateAi = (bool) Setting::get('auto_pilot_generate_ai', true);
         if ($generateAi) {
-            $this->info("2. Membuat artikel SEO lokal Surabaya baru dengan Gemini AI...");
+            $this->info("3. Membuat artikel SEO lokal Surabaya baru dengan Gemini AI...");
             $topicData = $this->determineNextTopic();
+            if (!empty($trendingKeywords)) {
+                $topicData['keywords'] = implode(', ', array_slice($trendingKeywords, 0, 6)) . ', ' . $topicData['keywords'];
+            }
 
             $this->info("   - Topik terpilih: {$topicData['topic']}");
             $this->info("   - Unit fokus: {$topicData['car']}");
