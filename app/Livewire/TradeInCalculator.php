@@ -59,8 +59,8 @@ class TradeInCalculator extends Component
 
         $base = $basePrices[$this->brand] ?? 150000000;
 
-        // Depreciation factor based on year (2026 is current year)
-        $age = max(1, 2026 - $this->year);
+        // Depreciation factor based on current year
+        $age = max(1, (int) date('Y') - $this->year);
         $depreciation = pow(0.92, $age); // 8% depreciation per year
         $val = $base * $depreciation;
 

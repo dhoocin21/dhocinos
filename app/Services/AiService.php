@@ -623,7 +623,8 @@ Format:
 
         $carText = $carModel ? "Fokus Unit Mobil: {$carModel}" : "Fokus Unit: Seluruh Lini Hyundai Terbaru (Stargazer, Creta, Ioniq 5, Santa Fe, Kona Electric)";
         $audienceText = $targetAudience ? "Target Pembaca: {$targetAudience}" : "Target Pembaca: Keluarga, profesional muda, dan pebisnis di Surabaya & sekitarnya";
-        $keywordText = $keywords ? "Keyword Wajib Disertakan: {$keywords}" : "Keyword Wajib: Dealer Hyundai Surabaya, Promo Hyundai Surabaya 2026, Kredit Mobil Hyundai Murah, Hyundai HR Muhammad, Test Drive Surabaya";
+        $currentYear = date('Y');
+        $keywordText = $keywords ? "Keyword Wajib Disertakan: {$keywords}" : "Keyword Wajib: Dealer Hyundai Surabaya, Promo Hyundai Surabaya {$currentYear}, Kredit Mobil Hyundai Murah, Hyundai HR Muhammad, Test Drive Surabaya";
 
         $prompt = "Anda adalah Senior Content Strategist & Automotive SEO Specialist terkemuka untuk Dealer Resmi Hyundai Gowa HR Muhammad Surabaya.
 Tugas Anda adalah menulis artikel otomotif yang sangat berbobot, ramah SEO Google, informatif, dan persuasif dengan topik:
@@ -638,7 +639,7 @@ PARAMETER KONTEN:
 
 PETUNJUK PENULISAN SEO KELAS SATU:
 1. Format output berupa HTML semantik yang siap dipajang di website (gunakan <h2>, <h3>, <p>, <ul>, <li>, <strong>, <blockquote>). Jangan sertakan tag <html>, <body>, atau <!DOCTYPE>.
-2. Judul artikel harus click-worthy, memikat pembaca lokal Surabaya, mengandung unsur tahun (2026), dan memiliki relevansi tinggi.
+2. Judul artikel harus click-worthy, memikat pembaca lokal Surabaya, mengandung unsur tahun ({$currentYear}), dan memiliki relevansi tinggi.
 3. Panjang artikel minimal 600 - 900 kata. Ulas spesifikasi teknis, kelebihan kabin, efisiensi bahan bakar / baterai, teknologi keselamatan Hyundai SmartSense, kenyamanan jalanan kota Surabaya hingga tol luar kota (Gresik, Malang, Sidoarjo).
 4. Sisipkan Call to Action (CTA) di bagian akhir dengan tombol atau link kontak konsultasi promo WhatsApp Mas Nico (0813-3013-5013) serta ajakan Test Drive langsung ke rumah / kantor pemesan di area Surabaya.
 5. Sediakan ringkasan / meta description (maksimal 160 karakter) yang menarik bagi cuplikan Google Search (SERP).
@@ -724,7 +725,8 @@ FORMAT BALASAN (WAJIB JSON MURNI TANPA MARKDOWN):
     private function smartLocalArticleFallback(string $topic, ?string $carModel, ?string $keywords): array
     {
         $unit = $carModel ?: 'Hyundai Stargazer & Creta';
-        $title = "Panduan Lengkap {$topic} - Promo & OTR Surabaya 2026";
+        $currentYear = date('Y');
+        $title = "Panduan Lengkap {$topic} - Promo & OTR Surabaya {$currentYear}";
         $excerpt = "Informasi resmi {$topic} di Surabaya. Dapatkan promo DP minim, bunga 0%, dan layanan test drive gratis langsung ke rumah dari Hyundai Gowa HR Muhammad.";
 
         $content = <<<HTML
@@ -743,7 +745,7 @@ FORMAT BALASAN (WAJIB JSON MURNI TANPA MARKDOWN):
     <li><strong>Hyundai Bluelink:</strong> Kendalikan pendingin kabin (AC), starter mesin, dan lacak posisi mobil hanya dari smartphone Anda.</li>
 </ul>
 
-<h3>3. Simulasi Kredit Ringan & Promo Eksklusif Surabaya 2026</h3>
+<h3>3. Simulasi Kredit Ringan & Promo Eksklusif Surabaya {$currentYear}</h3>
 <p>Dapatkan berbagai keuntungan finansial eksklusif untuk setiap pemesanan unit di bulan ini:</p>
 <ul>
     <li>Paket Kredit DP Ringan mulai dari 15% atau cicilan terjangkau mulai 3 jutaan/bulan.</li>

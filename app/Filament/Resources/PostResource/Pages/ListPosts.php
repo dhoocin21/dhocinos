@@ -54,7 +54,7 @@ class ListPosts extends ListRecords
 
                     Forms\Components\TextInput::make('keywords')
                         ->label('Target Kata Kunci SEO Google')
-                        ->default('Promo Hyundai Surabaya 2026, Dealer Hyundai HR Muhammad, Kredit Murah Surabaya, Test Drive')
+                        ->default('Promo Hyundai Surabaya ' . date('Y') . ', Dealer Hyundai HR Muhammad, Kredit Murah Surabaya, Test Drive')
                         ->columnSpanFull(),
                 ])
                 ->action(function (array $data, AiService $aiService) {

@@ -35,9 +35,9 @@
     @endif
 
     @php
-        $pageTitle = "Daftar Harga OTR Hyundai Surabaya Terbaru 2026 - Dealer Resmi HR Muhammad";
-        $pageDesc = "Pricelist harga mobil baru Hyundai OTR Surabaya 2026 terlengkap: Stargazer, Creta, Palisade, Santa Fe, IONIQ 5, IONIQ 6, KONA EV. Dapatkan promo diskon & simulasi kredit bersama Sales Nico 0813-3013-5013.";
-        $pageKeywords = "daftar harga hyundai surabaya, pricelist hyundai surabaya 2026, harga otr hyundai stargazer surabaya, harga creta surabaya, promo kredit hyundai surabaya nico";
+        $pageTitle = "Daftar Harga OTR Hyundai Surabaya Terbaru " . date('Y') . " - Dealer Resmi HR Muhammad";
+        $pageDesc = "Pricelist harga mobil baru Hyundai OTR Surabaya " . date('Y') . " terlengkap: Stargazer, Creta, Palisade, Santa Fe, IONIQ 5, IONIQ 6, KONA EV. Dapatkan promo diskon & simulasi kredit bersama Sales Nico 0813-3013-5013.";
+        $pageKeywords = "daftar harga hyundai surabaya, pricelist hyundai surabaya " . date('Y') . ", harga otr hyundai stargazer surabaya, harga creta surabaya, promo kredit hyundai surabaya nico";
         $currentUrl = route('pricelist');
         $shareImage = \App\Models\Setting::get('site_logo') ? asset('storage/' . \App\Models\Setting::get('site_logo')) : asset('assets/images/hyundai_logo.png');
 
@@ -465,7 +465,7 @@
             <p class="text-blue-200 dark:text-slate-400 text-[10px] mb-8 tracking-[0.2em] uppercase font-bold">&copy; {{ date('Y') }} {{ \App\Models\Setting::get('site_name', 'Hyundai Showroom') }}. Semua Hak Dilindungi.</p>
             <div class="flex flex-wrap justify-center gap-6">
                 <a href="/" class="text-xs font-bold text-blue-100 dark:text-slate-300 hover:text-white transition-colors">Home</a>
-                <a href="{{ route('promo.index') }}" class="text-xs font-bold text-amber-300 hover:text-white transition-colors">Promo 2026</a>
+                <a href="{{ route('promo.index') }}" class="text-xs font-bold text-amber-300 hover:text-white transition-colors">Promo {{ date('Y') }}</a>
                 <a href="{{ route('testdrive.index') }}" class="text-xs font-bold text-blue-100 dark:text-slate-300 hover:text-white transition-colors">Test Drive</a>
                 <a href="{{ route('credit.simulation') }}" class="text-xs font-bold text-blue-100 dark:text-slate-300 hover:text-white transition-colors">Simulasi Kredit</a>
                 <a href="{{ route('pricelist') }}" class="text-xs font-bold text-white transition-colors underline underline-offset-8 decoration-2">Pricelist</a>

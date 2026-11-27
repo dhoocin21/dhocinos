@@ -36,8 +36,8 @@
     @endif
 
     @php
-        $pageTitle = "Promo Mobil Hyundai Surabaya 2026 - Diskon, Bunga 0% & DP Ringan | Dealer Resmi";
-        $pageDesc = "Daftar promo terbaru mobil Hyundai Surabaya tahun 2026. Diskon cashback besar, bunga 0%, paket DP mulai 10%, garansi baterai EV 8 tahun & bonus aksesoris kaca film original. Hubungi Sales Nico Hyundai HR Muhammad Surabaya.";
+        $pageTitle = "Promo Mobil Hyundai Surabaya " . date('Y') . " - Diskon, Bunga 0% & DP Ringan | Dealer Resmi";
+        $pageDesc = "Daftar promo terbaru mobil Hyundai Surabaya tahun " . date('Y') . ". Diskon cashback besar, bunga 0%, paket DP mulai 10%, garansi baterai EV 8 tahun & bonus aksesoris kaca film original. Hubungi Sales Nico Hyundai HR Muhammad Surabaya.";
         $pageKeywords = "promo hyundai surabaya, diskon hyundai surabaya, promo stargazer surabaya, promo creta surabaya, promo palisade surabaya, promo ioniq surabaya, cashback hyundai surabaya";
         $currentUrl = url('/promo');
         $shareImage = \App\Models\Setting::get('site_logo') ? asset('storage/' . \App\Models\Setting::get('site_logo')) : asset('assets/images/hyundai_logo.png');
@@ -186,7 +186,7 @@
                 <div class="relative z-10 max-w-3xl">
                     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-4">
                         <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                        Program Spesial Dealer Resmi Hyundai Surabaya 2026
+                        Program Spesial Dealer Resmi Hyundai Surabaya {{ date('Y') }}
                     </div>
                     <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4">
                         Promo Diskon & Cashback <span class="bg-gradient-to-r from-amber-300 to-amber-500 bg-clip-text text-transparent">Mobil Baru Hyundai</span>

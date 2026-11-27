@@ -120,7 +120,7 @@
             <!-- 3. Promo (With Glow Badge) -->
             <a href="{{ route('promo.index') }}" class="hover:text-amber-500 dark:hover:text-amber-400 transition-colors flex items-center gap-1.5 {{ request()->routeIs('promo.index') ? 'text-amber-500 font-black' : '' }}">
                 <span>Promo</span>
-                <span class="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-amber-500 text-slate-950 shadow-xs">2026</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[9px] font-black bg-amber-500 text-slate-950 shadow-xs">{{ date('Y') }}</span>
             </a>
 
             <!-- 4. Layanan Dropdown (Test Drive, Simulasi Kredit, Tukar Tambah) -->
@@ -429,7 +429,7 @@
                   </a>
                   <a href="{{ url('/#comparator') }}" @click="mobileOpen = false" class="hover:text-[#002c5f] dark:hover:text-cyan-400 transition-colors py-2 border-b border-gray-50 dark:border-slate-800/50">Komparasi Mobil</a>
                   <a href="{{ route('promo.index') }}" @click="mobileOpen = false" class="text-amber-600 dark:text-amber-400 font-bold hover:text-amber-700 transition-colors py-2 border-b border-gray-50 dark:border-slate-800/50 flex items-center justify-between">
-                      <span>🏷️ Promo Diskon 2026</span>
+                      <span>🏷️ Promo Diskon {{ date('Y') }}</span>
                       <span class="text-[9px] bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/30 px-2 py-0.5 rounded-full font-black uppercase">Spesial</span>
                   </a>
                   <a href="{{ route('testdrive.index') }}" @click="mobileOpen = false" class="hover:text-[#002c5f] dark:hover:text-cyan-400 transition-colors py-2 border-b border-gray-50 dark:border-slate-800/50 flex items-center justify-between {{ request()->routeIs('testdrive.index') ? 'text-[#002c5f] dark:text-cyan-400 font-bold' : '' }}">

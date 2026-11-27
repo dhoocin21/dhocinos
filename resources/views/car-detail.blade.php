@@ -36,7 +36,7 @@
 
     @php
         $carPriceFormatted = number_format($car->price, 0, ',', '.');
-        $pageTitle = "Harga & Promo Hyundai " . $car->name . " Surabaya 2026 - Dealer Resmi HR Muhammad";
+        $pageTitle = "Harga & Promo Hyundai " . $car->name . " Surabaya " . date('Y') . " - Dealer Resmi HR Muhammad";
         $pageDesc = "Dapatkan promo diskon, simulasi kredit DP mulai 10% & cicilan ringan Hyundai " . $car->name . " OTR Surabaya. Garansi resmi, tukar tambah & test drive dengan Sales Nico 0813-3013-5013.";
         $pageKeywords = "harga hyundai " . strtolower($car->name) . " surabaya, promo hyundai " . strtolower($car->name) . " surabaya, kredit " . strtolower($car->name) . " surabaya, cicilan " . strtolower($car->name) . ", spesifikasi hyundai " . strtolower($car->name) . ", dealer hyundai gowa hr muhammad nico";
         $carImage = $car->hero_image ? asset('storage/' . $car->hero_image) : ($car->image ? asset('storage/' . $car->image) : asset('assets/images/hyundai_logo.png'));
@@ -123,7 +123,7 @@
         "bestRating": "5",
         "worstRating": "1"
       },
-      "vehicleModelDate": "2026",
+      "vehicleModelDate": "{{ date('Y') }}",
       "offers": {
         "@type": "Offer",
         "url": "{{ $currentUrl }}",

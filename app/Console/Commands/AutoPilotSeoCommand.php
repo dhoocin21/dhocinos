@@ -188,14 +188,14 @@ class AutoPilotSeoCommand extends Command
         if (empty($pool)) {
             $pool = [
                 [
-                    'topic' => 'Promo Diskon & Simulasi Cicilan Ringan Hyundai Stargazer Cartenz Surabaya 2026',
+                    'topic' => 'Promo Diskon & Simulasi Cicilan Ringan Hyundai Stargazer Cartenz Surabaya ' . date('Y'),
                     'car' => 'STARGAZER Cartenz',
                     'keywords' => 'Promo Stargazer Surabaya, Kredit Stargazer DP Murah, Dealer Hyundai HR Muhammad',
                 ],
                 [
                     'topic' => 'Review Lengkap Hyundai Creta Facelift vs Kompetitor: Pilihan Cerdas Keluarga Surabaya',
                     'car' => 'CRETA',
-                    'keywords' => 'Review Hyundai Creta Surabaya, Harga OTR Creta 2026, Showroom Hyundai Surabaya Barat',
+                    'keywords' => 'Review Hyundai Creta Surabaya, Harga OTR Creta ' . date('Y') . ', Showroom Hyundai Surabaya Barat',
                 ],
                 [
                     'topic' => 'Menghitung Biaya Hemat Operasional Mobil Listrik Hyundai IONIQ 5 di Kota Surabaya',
@@ -205,7 +205,7 @@ class AutoPilotSeoCommand extends Command
                 [
                     'topic' => 'Kemewahan & Ketangguhan All New Hyundai Santa Fe Hybrid untuk Perjalanan Luar Kota',
                     'car' => 'SANTA FE HEV',
-                    'keywords' => 'Hyundai Santa Fe Hybrid Surabaya, Promo Santa Fe 2026, SUV Premium Surabaya',
+                    'keywords' => 'Hyundai Santa Fe Hybrid Surabaya, Promo Santa Fe ' . date('Y') . ', SUV Premium Surabaya',
                 ],
                 [
                     'topic' => 'Panduan Program Tukar Tambah (Trade-In) Mobil Bekas dengan Taksiran Tertinggi di Surabaya',

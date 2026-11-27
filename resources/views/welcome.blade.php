@@ -60,7 +60,7 @@
     @endif
 
     @php
-        $seoTitle = \App\Models\Setting::get('meta_title', 'Promo Hyundai Surabaya 2026 - Dealer Resmi Hyundai Gowa HR Muhammad');
+        $seoTitle = \App\Models\Setting::get('meta_title', 'Promo Hyundai Surabaya ' . date('Y') . ' - Dealer Resmi Hyundai Gowa HR Muhammad');
         $seoDesc = \App\Models\Setting::get('meta_description', 'Promo diskon mobil baru Hyundai Surabaya, DP mulai 10%, bunga 0%, garansi baterai EV 8 tahun, dan tukar tambah mobil lama dengan harga terbaik. Hubungi Nico 0813-3013-5013.');
         $seoKeywords = \App\Models\Setting::get('meta_keywords', 'hyundai surabaya, promo hyundai gowa surabaya, kredit hyundai stargazer surabaya, harga creta surabaya, palisade surabaya, ioniq 5 surabaya, sales hyundai hr muhammad nico');
         $gtmId = \App\Models\Setting::get('google_tag_manager_id');
@@ -1414,7 +1414,7 @@
             <div>
                 <h4 class="font-bold text-lg mb-6 uppercase tracking-widest text-blue-100">Layanan</h4>
                 <ul class="space-y-4 text-blue-200 text-sm font-medium">
-                    <li><a href="{{ route('promo.index') }}" class="hover:text-amber-300 font-bold transition-colors">🏷️ Promo Diskon Hyundai 2026</a></li>
+                    <li><a href="{{ route('promo.index') }}" class="hover:text-amber-300 font-bold transition-colors">🏷️ Promo Diskon Hyundai {{ date('Y') }}</a></li>
                     <li><a href="{{ route('testdrive.index') }}" class="hover:text-white transition-colors">🚗 Booking Test Drive Gratis</a></li>
                     <li><a href="{{ route('credit.simulation') }}" class="hover:text-white transition-colors">💳 Simulasi Kredit & DP Murah</a></li>
                     <li><a href="{{ route('pricelist') }}" class="hover:text-white transition-colors">📋 Daftar Harga OTR Surabaya</a></li>
@@ -1450,7 +1450,7 @@
                 <span>&bull;</span>
                 <a href="{{ route('credit.simulation') }}" class="hover:text-white underline">Simulasi Kredit</a>
                 <span>&bull;</span>
-                <a href="{{ route('promo.index') }}" class="hover:text-white underline">Promo Diskon 2026</a>
+                <a href="{{ route('promo.index') }}" class="hover:text-white underline">Promo Diskon {{ date('Y') }}</a>
                 <span>&bull;</span>
                 <a href="{{ route('sitemap') }}" class="hover:text-white underline">Sitemap XML</a>
             </div>

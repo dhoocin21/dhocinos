@@ -134,7 +134,7 @@ class SystemSettings extends Page
             'google_tag_manager_id' => Setting::get('google_tag_manager_id', ''),
             'meta_pixel_id' => Setting::get('meta_pixel_id', ''),
             'google_site_verification' => Setting::get('google_site_verification', ''),
-            'meta_title' => Setting::get('meta_title', 'Promo Hyundai Surabaya 2026 - Dealer Resmi Hyundai Gowa HR Muhammad (Nico)'),
+            'meta_title' => Setting::get('meta_title', 'Promo Hyundai Surabaya ' . date('Y') . ' - Dealer Resmi Hyundai Gowa HR Muhammad (Nico)'),
             'meta_description' => Setting::get('meta_description', 'Promo diskon mobil baru Hyundai Surabaya, DP mulai 10%, bunga 0%, garansi baterai EV 8 tahun, dan tukar tambah semua merek mobil. Hubungi Nico 0813-3013-5013.'),
             'meta_keywords' => Setting::get('meta_keywords', 'hyundai surabaya, dealer hyundai hr muhammad, promo hyundai gowa surabaya, kredit stargazer surabaya, harga creta surabaya, palisade surabaya'),
             'dealer_address' => Setting::get('dealer_address', 'Jl. Mayjen HR. Muhammad No.35C, Sonokwijenan, Kec. Sukomanunggal, Surabaya, Jawa Timur 60189'),

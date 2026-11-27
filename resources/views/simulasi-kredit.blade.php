@@ -36,7 +36,7 @@
     @endif
 
     @php
-        $pageTitle = "Simulasi Kredit Mobil Hyundai Surabaya 2026 - Hitung DP & Cicilan Murah | Dealer Resmi";
+        $pageTitle = "Simulasi Kredit Mobil Hyundai Surabaya " . date('Y') . " - Hitung DP & Cicilan Murah | Dealer Resmi";
         $pageDesc = "Kalkulator simulasi kredit mobil baru Hyundai di Surabaya. Hitung DP ringan mulai 10%, bunga 0%, dan angsuran bulanan fleksibel tenor hingga 7 tahun untuk Stargazer, Creta, Palisade, Santa Fe, IONIQ 5. Hubungi Sales Nico.";
         $pageKeywords = "simulasi kredit hyundai surabaya, cicilan mobil hyundai surabaya, paket kredit hyundai dp murah, kredit stargazer surabaya, kredit creta surabaya, leasing hyundai surabaya";
         $currentUrl = url('/simulasi-kredit');
@@ -195,7 +195,7 @@
                 <div class="relative z-10 max-w-3xl">
                     <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-400/30 text-cyan-300 text-xs font-bold uppercase tracking-wider mb-4">
                         <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                        Kalkulator Pembiayaan Resmi 2026
+                        Kalkulator Pembiayaan Resmi {{ date('Y') }}
                     </div>
                     <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight mb-4">
                         Kalkulator Simulasi Kredit <span class="bg-gradient-to-r from-cyan-400 to-blue-300 bg-clip-text text-transparent">Hyundai Surabaya</span>
