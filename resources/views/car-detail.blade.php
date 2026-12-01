@@ -604,6 +604,50 @@
     </section>
     @endif
 
+    @if($car->slug === 'hyundai-neira-ev')
+    <!-- Neira EV FAQ (SEO) -->
+    <section class="py-16 bg-white dark:bg-[#070d19] border-t border-gray-100 dark:border-slate-800 transition-colors">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h3 class="text-3xl font-black text-[#002c5f] dark:text-white mb-8 text-center">Pertanyaan Seputar Hyundai NEIRA EV</h3>
+            <div class="space-y-6 text-sm leading-relaxed text-gray-600 dark:text-slate-300">
+                <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-1">Berapa harga Hyundai NEIRA EV OTR Surabaya?</h4>
+                    <p>Harga Hyundai NEIRA EV mulai Rp 393.000.000 untuk tipe Essential 7P, Rp 413.000.000 untuk Style 7P, Rp 418.000.000 untuk Style 6P, Rp 453.000.000 untuk Prime 7P, dan Rp 458.000.000 untuk Prime 6P. Harga berlaku On The Road Surabaya, Sidoarjo, Gresik, dan wilayah Jawa Timur.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-1">Berapa jarak tempuh Hyundai NEIRA EV?</h4>
+                    <p>Tipe Essential memakai baterai 42 kWh dengan jarak tempuh hingga 356 km, sedangkan tipe Style dan Prime memakai baterai 51,4 kWh dengan jarak tempuh hingga 434 km (NEDC). Keduanya mendukung DC Fast Charging hingga 100 kW.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-1">Apa saja garansi Hyundai NEIRA EV?</h4>
+                    <p>NEIRA EV dilengkapi Battery Lifetime Warranty (1000 pembeli pertama), Resale Value Guarantee (RVG) 70%, gratis service berkala 3+1 tahun atau 60.000 km, serta garansi kendaraan 3+1 tahun atau 100.000 km.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-1">NEIRA EV tersedia dalam konfigurasi kursi apa saja?</h4>
+                    <p>NEIRA EV adalah SUV listrik keluarga 3 baris yang tersedia dalam konfigurasi 7-Seater dan 6-Seater dengan Captain Seat, diproduksi lokal di Indonesia dengan TKDN sekitar 80%.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-900 dark:text-white mb-1">Bagaimana cara prebooking atau test drive NEIRA EV di Surabaya?</h4>
+                    <p>Hubungi Sales Consultant resmi Hyundai Gowa HR Muhammad Surabaya, Nico, melalui WhatsApp 0813-3013-5013 untuk informasi prebooking, ketersediaan unit, simulasi kredit, dan jadwal test drive.</p>
+                </div>
+            </div>
+        </div>
+        <script type="application/ld+json">
+        {
+          "@@context": "https://schema.org",
+          "@@type": "FAQPage",
+          "mainEntity": [
+            {"@@type": "Question", "name": "Berapa harga Hyundai NEIRA EV OTR Surabaya?", "acceptedAnswer": {"@@type": "Answer", "text": "Harga Hyundai NEIRA EV mulai Rp 393.000.000 untuk tipe Essential 7P, Rp 413.000.000 untuk Style 7P, Rp 418.000.000 untuk Style 6P, Rp 453.000.000 untuk Prime 7P, dan Rp 458.000.000 untuk Prime 6P, berlaku On The Road Surabaya dan Jawa Timur."}},
+            {"@@type": "Question", "name": "Berapa jarak tempuh Hyundai NEIRA EV?", "acceptedAnswer": {"@@type": "Answer", "text": "Tipe Essential memakai baterai 42 kWh dengan jarak tempuh hingga 356 km, sedangkan tipe Style dan Prime memakai baterai 51,4 kWh dengan jarak tempuh hingga 434 km (NEDC), dengan dukungan DC Fast Charging hingga 100 kW."}},
+            {"@@type": "Question", "name": "Apa saja garansi Hyundai NEIRA EV?", "acceptedAnswer": {"@@type": "Answer", "text": "NEIRA EV dilengkapi Battery Lifetime Warranty (1000 pembeli pertama), Resale Value Guarantee (RVG) 70%, gratis service berkala 3+1 tahun atau 60.000 km, serta garansi kendaraan 3+1 tahun atau 100.000 km."}},
+            {"@@type": "Question", "name": "NEIRA EV tersedia dalam konfigurasi kursi apa saja?", "acceptedAnswer": {"@@type": "Answer", "text": "NEIRA EV adalah SUV listrik keluarga 3 baris yang tersedia dalam konfigurasi 7-Seater dan 6-Seater dengan Captain Seat, diproduksi lokal di Indonesia dengan TKDN sekitar 80%."}},
+            {"@@type": "Question", "name": "Bagaimana cara prebooking atau test drive NEIRA EV di Surabaya?", "acceptedAnswer": {"@@type": "Answer", "text": "Hubungi Sales Consultant resmi Hyundai Gowa HR Muhammad Surabaya, Nico, melalui WhatsApp 0813-3013-5013 untuk informasi prebooking, ketersediaan unit, simulasi kredit, dan jadwal test drive."}}
+          ]
+        }
+        </script>
+    </section>
+    @endif
+
     <!-- Footer -->
     <footer class="bg-gray-50 py-12 border-t border-gray-100 mt-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-400">

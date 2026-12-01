@@ -958,12 +958,12 @@
                                     @if($testimonial->image)
                                         <img src="{{ asset('storage/' . $testimonial->image) }}" 
                                              alt="{{ $testimonial->name }}" 
-                                             class="w-full h-full rounded-full object-cover"
+                                             class="w-full h-full rounded-full object-cover" loading="lazy" decoding="async"
                                              onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name={{ urlencode($testimonial->name) }}&background=EBF8FF&color=2B6CB0';">
                                     @else
                                         <img src="https://ui-avatars.com/api/?name={{ urlencode($testimonial->name) }}&background=EBF8FF&color=2B6CB0" 
                                              alt="{{ $testimonial->name }}" 
-                                             class="w-full h-full rounded-full object-cover">
+                                             class="w-full h-full rounded-full object-cover" loading="lazy" decoding="async">
                                     @endif
                                 </div>
                             </div>
@@ -986,7 +986,7 @@
                     @endforeach
                 </div>
                 <!-- Set 2 (Duplicate for seamless loop) -->
-                <div class="flex gap-8 px-4 shrink-0">
+                <div class="flex gap-8 px-4 shrink-0" aria-hidden="true">
                     @foreach($baseItems as $testimonial)
                         <div class="testimonial-card relative flex flex-col justify-between pt-14 pb-8 px-8 bg-slate-100 dark:bg-[#0f1c34] border border-gray-200/80 dark:border-white/10 rounded-2xl shadow-sm hover:shadow-xl dark:hover:border-cyan-500/40 transition-all duration-300 flex-shrink-0" style="width: 350px; white-space: normal;">
                             <!-- Overlapping Image -->
@@ -995,12 +995,12 @@
                                     @if($testimonial->image)
                                         <img src="{{ asset('storage/' . $testimonial->image) }}" 
                                              alt="{{ $testimonial->name }}" 
-                                             class="w-full h-full rounded-full object-cover"
+                                             class="w-full h-full rounded-full object-cover" loading="lazy" decoding="async"
                                              onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name={{ urlencode($testimonial->name) }}&background=EBF8FF&color=2B6CB0';">
                                     @else
                                         <img src="https://ui-avatars.com/api/?name={{ urlencode($testimonial->name) }}&background=EBF8FF&color=2B6CB0" 
                                              alt="{{ $testimonial->name }}" 
-                                             class="w-full h-full rounded-full object-cover">
+                                             class="w-full h-full rounded-full object-cover" loading="lazy" decoding="async">
                                     @endif
                                 </div>
                             </div>

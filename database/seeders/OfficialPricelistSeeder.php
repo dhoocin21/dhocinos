@@ -10,8 +10,8 @@ class OfficialPricelistSeeder extends Seeder
 {
     public function run(): void
     {
-        // Cleanup old discontinued stargazer-x if present
-        Car::where('slug', 'stargazer-x')->delete();
+        // Cleanup discontinued/merged slugs so only canonical car records remain
+        Car::whereIn('slug', ['stargazer-x', 'palisade-hev'])->delete();
 
         $pricelist = [
             [
@@ -19,23 +19,25 @@ class OfficialPricelistSeeder extends Seeder
                 'slug' => 'hyundai-neira-ev',
                 'category' => 'EV',
                 'price' => 393000000,
-                'description' => 'Hyundai NEIRA EV (Prebooking) adalah SUV listrik keluarga 3 baris (6-Seater & 7-Seater) pertama yang dirancang khusus untuk Indonesia dan diproduksi lokal (TKDN ~80%). Hadir dengan baterai 42 kWh (jarak tempuh hingga 356 km) pada tipe Essential dan 51,4 kWh (jarak tempuh hingga ~490 km) pada tipe Style & Prime, dukungan DC Fast Charging hingga 100 kW, ground clearance 200 mm, layar instrumen 12,3 inci, audio Bose, serta konektivitas Hyundai Bluelink dan jaminan Resale Value Guarantee (RVG) 70%.',
+                'image' => 'cars/hyundai-neira-ev.png',
+                'hero_image' => 'cars/hyundai-neira-ev.png',
+                'description' => 'Hyundai NEIRA EV (Prebooking) adalah SUV listrik keluarga 3 baris (6-Seater & 7-Seater) pertama yang dirancang khusus untuk Indonesia dan diproduksi lokal (TKDN ~80%). Hadir dengan baterai 42 kWh (jarak tempuh hingga 356 km) pada tipe Essential dan 51,4 kWh (jarak tempuh hingga 434 km NEDC) pada tipe Style & Prime, dukungan DC Fast Charging hingga 100 kW, ground clearance 200 mm, layar instrumen 12,3 inci, Blind-Spot & Surround View Monitor (mulai Style), Bose Premium Audio & Outdoor V2L (Prime), Hyundai Bluelink, Battery Lifetime Warranty (1000 pembeli pertama), serta jaminan Resale Value Guarantee (RVG) 70%.',
                 'features' => [
-                    'Baterai 42 kWh (Essential) & 51,4 kWh (Style/Prime)',
+                    'Baterai 42 kWh (hingga 356 km) & 51,4 kWh (hingga 434 km NEDC)',
                     'DC Fast Charging hingga 100 kW (10-80%)',
                     'Konfigurasi 6-Seater (Captain Seat) & 7-Seater',
-                    'Ground Clearance 200 mm',
-                    'Layar Instrumen 12,3 Inci & Bose Audio',
-                    'Hyundai Bluelink & Blind-Spot View Monitor',
-                    'Battery Life Time Warranty & RVG 70%',
-                    'Gratis Service Berkala 3+1 Th / 6.000 km',
+                    'Ground Clearance 200 mm & Layar Instrumen 12,3 Inci',
+                    'Blind-Spot & Surround View Monitor (mulai Style)',
+                    'Bose Premium Audio & Outdoor V2L (Prime) • Indoor V2L (Semua Varian)',
+                    'Battery Lifetime Warranty (1000 pembeli pertama) & RVG 70%',
+                    'Gratis Service Berkala 3+1 Th / 60.000 km',
                 ],
                 'variants' => [
-                    ['name' => 'Essential 7P', 'price' => 393000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 42 kWh (356 km)'],
-                    ['name' => 'Style 7P', 'price' => 413000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 51,4 kWh (~490 km)'],
-                    ['name' => 'Style 6P', 'price' => 418000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 51,4 kWh (~490 km)'],
-                    ['name' => 'Prime 7P', 'price' => 453000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 51,4 kWh (~490 km)'],
-                    ['name' => 'Prime 6P', 'price' => 458000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 51,4 kWh (~490 km)'],
+                    ['name' => 'Essential 7P', 'price' => 393000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 42 kWh (356 km)', 'key_features' => ['Baterai 42 kWh, jarak tempuh hingga 356 km', 'DC Fast Charging hingga 100 kW (10-80%)', 'Konfigurasi 7-Seater', 'Ground Clearance 200 mm', 'Layar Instrumen 12,3 Inci', 'Indoor V2L & Hyundai Bluelink', 'Battery Lifetime Warranty (1000 pembeli pertama) & RVG 70%', 'Gratis Service Berkala 3+1 Th / 60.000 km']],
+                    ['name' => 'Style 7P', 'price' => 413000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 51,4 kWh (434 km NEDC)', 'key_features' => ['Baterai 51,4 kWh, jarak tempuh hingga 434 km (NEDC)', 'DC Fast Charging hingga 100 kW (10-80%)', 'Konfigurasi 7-Seater', 'Sunroof & Ambient Light 64 Warna', 'Leatherette Seats & Seatback Table', 'Blind-Spot View Monitor & Surround View Monitor', 'Indoor V2L & Hyundai Bluelink', 'Battery Lifetime Warranty (1000 pembeli pertama) & RVG 70%', 'Gratis Service Berkala 3+1 Th / 60.000 km']],
+                    ['name' => 'Style 6P', 'price' => 418000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 51,4 kWh (434 km NEDC)', 'key_features' => ['Baterai 51,4 kWh, jarak tempuh hingga 434 km (NEDC)', 'DC Fast Charging hingga 100 kW (10-80%)', 'Konfigurasi 6-Seater Captain Seat', 'Sunroof & Ambient Light 64 Warna', 'Leatherette Seats & Seatback Table', 'Blind-Spot View Monitor & Surround View Monitor', 'Indoor V2L & Hyundai Bluelink', 'Battery Lifetime Warranty (1000 pembeli pertama) & RVG 70%', 'Gratis Service Berkala 3+1 Th / 60.000 km']],
+                    ['name' => 'Prime 7P', 'price' => 453000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 51,4 kWh (434 km NEDC)', 'key_features' => ['Baterai 51,4 kWh, jarak tempuh hingga 434 km (NEDC)', 'DC Fast Charging hingga 100 kW (10-80%)', 'Konfigurasi 7-Seater', 'Sunroof, Ambient 64 Warna, Leatherette Seats & Seatback Table', 'Bose Premium Audio & Blind-Spot / Surround View Monitor', 'Outdoor V2L & Indoor V2L', 'Power Tailgate, Ventilated Seats & Wireless Charger', 'Smart Cruise Stop & Go, FCA 1.5, BCA, LFA, DAW, SEW, HBA, LVDA', 'Rain Sensor & Electrochromic Mirror', 'Battery Lifetime Warranty (1000 pembeli pertama) & RVG 70%', 'Gratis Service Berkala 3+1 Th / 60.000 km']],
+                    ['name' => 'Prime 6P', 'price' => 458000000, 'transmission' => 'Single Speed FWD', 'engine' => 'Electric 51,4 kWh (434 km NEDC)', 'key_features' => ['Baterai 51,4 kWh, jarak tempuh hingga 434 km (NEDC)', 'DC Fast Charging hingga 100 kW (10-80%)', 'Konfigurasi 6-Seater Captain Seat', 'Sunroof, Ambient 64 Warna, Leatherette Seats & Seatback Table', 'Bose Premium Audio & Blind-Spot / Surround View Monitor', 'Outdoor V2L & Indoor V2L', 'Power Tailgate, Ventilated Seats & Wireless Charger', 'Smart Cruise Stop & Go, FCA 1.5, BCA, LFA, DAW, SEW, HBA, LVDA', 'Rain Sensor & Electrochromic Mirror', 'Battery Lifetime Warranty (1000 pembeli pertama) & RVG 70%', 'Gratis Service Berkala 3+1 Th / 60.000 km']],
                 ],
             ],
             [
@@ -189,12 +191,25 @@ class OfficialPricelistSeeder extends Seeder
             $existing = Car::where('slug', $item['slug'])->first();
 
             if ($existing) {
-                $existing->update([
+                $updateData = [
                     'name' => $item['name'],
                     'category' => $item['category'],
                     'price' => $item['price'],
                     'variants' => $item['variants'],
-                ]);
+                ];
+                if (!empty($item['description'])) {
+                    $updateData['description'] = $item['description'];
+                }
+                if (!empty($item['features'])) {
+                    $updateData['features'] = $item['features'];
+                }
+                if (!empty($item['image'])) {
+                    $updateData['image'] = $item['image'];
+                }
+                if (!empty($item['hero_image'])) {
+                    $updateData['hero_image'] = $item['hero_image'];
+                }
+                $existing->update($updateData);
             } else {
                 Car::create([
                     'name' => $item['name'],
@@ -204,6 +219,8 @@ class OfficialPricelistSeeder extends Seeder
                     'description' => $item['description'] ?? "Unit resmi {$item['name']} OTR Surabaya dengan garansi resmi dan penawaran terbaik.",
                     'features' => $item['features'] ?? ['Hyundai SmartSense', 'Wireless Charger', 'Touchscreen Infotainment'],
                     'variants' => $item['variants'],
+                    'image' => $item['image'] ?? null,
+                    'hero_image' => $item['hero_image'] ?? null,
                     'is_available' => true,
                 ]);
             }

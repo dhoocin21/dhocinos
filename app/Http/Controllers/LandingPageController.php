@@ -19,7 +19,9 @@ class LandingPageController extends Controller
             }
         }
 
-        $cars = Car::where('is_available', true)->get();
+        $cars = Car::where('is_available', true)
+            ->whereNotIn('slug', ['palisade-hev', 'stargazer-x'])
+            ->get();
         $galleries = Gallery::all();
         $consultant = Consultant::first();
         $video = Video::where('type', 'youtube')->where('is_active', true)->latest()->first();
@@ -66,7 +68,6 @@ class LandingPageController extends Controller
             'creta-n-line',
             'palisade',
             'all-new-palisade-hybrid',
-            'palisade-hev',
             'santa-fe',
             'staria',
             'ioniq-5',
@@ -74,6 +75,7 @@ class LandingPageController extends Controller
         ];
 
         $cars = Car::where('is_available', true)
+            ->whereNotIn('slug', ['palisade-hev', 'stargazer-x'])
             ->get()
             ->sortBy(function ($car) use ($orderedSlugs) {
                 $pos = array_search($car->slug, $orderedSlugs);
@@ -114,7 +116,9 @@ class LandingPageController extends Controller
 
     public function testDrive(Request $request)
     {
-        $cars = Car::where('is_available', true)->get();
+        $cars = Car::where('is_available', true)
+            ->whereNotIn('slug', ['palisade-hev', 'stargazer-x'])
+            ->get();
 
         $featuredIds = \App\Models\Setting::getJson('featured_test_drive_car_ids', []);
         if (!empty($featuredIds) && is_array($featuredIds)) {
@@ -138,7 +142,9 @@ class LandingPageController extends Controller
 
     public function creditSimulation(Request $request)
     {
-        $cars = Car::where('is_available', true)->get();
+        $cars = Car::where('is_available', true)
+            ->whereNotIn('slug', ['palisade-hev', 'stargazer-x'])
+            ->get();
         $selectedCarId = $request->get('car_id') ?: ($cars->first()?->id);
         $selectedCar = Car::find($selectedCarId) ?: $cars->first();
         $consultant = Consultant::first();
@@ -147,7 +153,9 @@ class LandingPageController extends Controller
 
     public function promoIndex()
     {
-        $cars = Car::where('is_available', true)->get();
+        $cars = Car::where('is_available', true)
+            ->whereNotIn('slug', ['palisade-hev', 'stargazer-x'])
+            ->get();
         $consultant = Consultant::first();
         $activeEvent = \App\Models\ShowroomEvent::where('is_active', true)
             ->where('event_date', '>=', now()->startOfDay())
@@ -158,14 +166,18 @@ class LandingPageController extends Controller
 
     public function tradeInPage(Request $request)
     {
-        $cars = Car::where('is_available', true)->get();
+        $cars = Car::where('is_available', true)
+            ->whereNotIn('slug', ['palisade-hev', 'stargazer-x'])
+            ->get();
         $consultant = Consultant::first();
         return view('tukar-tambah', compact('cars', 'consultant'));
     }
 
     public function servicePage(Request $request)
     {
-        $cars = Car::where('is_available', true)->get();
+        $cars = Car::where('is_available', true)
+            ->whereNotIn('slug', ['palisade-hev', 'stargazer-x'])
+            ->get();
         $consultant = Consultant::first();
         return view('bengkel-service', compact('cars', 'consultant'));
     }
@@ -211,7 +223,11 @@ class LandingPageController extends Controller
 
     public function sitemap()
     {
-        $cars = Car::where('is_available', true)->get();
+        // Exclude slugs that 301-redirect to another car page (see show()),
+        // so the sitemap only lists canonical, indexable URLs.
+        $cars = Car::where('is_available', true)
+            ->whereNotIn('slug', ['palisade-hev', 'stargazer-x'])
+            ->get();
         $posts = Post::where('is_published', true)->where('published_at', '<=', now())->get();
         return response()->view('sitemap', compact('cars', 'posts'))->header('Content-Type', 'text/xml');
     }

@@ -123,7 +123,7 @@
                 $gallery[] = asset('storage/' . $img);
             }
         }
-        $hero = $car->hero_image ? asset('storage/' . $car->hero_image) : ($car->image ? asset('storage/' . $car->image) : asset('assets/images/placeholder-car.png'));
+        $hero = $car->hero_image ? asset('storage/' . $car->hero_image) : ($car->image ? asset('storage/' . $car->image) : asset('assets/images/hyundai_logo.png'));
         $thumb = $car->image ? asset('storage/' . $car->image) : $hero;
 
         // Angle sequence starting with hero banner followed by gallery photos
