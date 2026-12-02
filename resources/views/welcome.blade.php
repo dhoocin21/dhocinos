@@ -136,7 +136,7 @@
       "name": "Hyundai Gowa HR Muhammad Surabaya - Sales Nico",
       "url": "{{ url('/') }}",
       "telephone": "+6281330135013",
-      "priceRange": "Rp 245.800.000 - Rp 1.547.000.000",
+      "priceRange": "Rp 245.800.000 - Rp 1.566.000.000",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "{{ $dealerAddress }}",
