@@ -1428,7 +1428,7 @@
                 <p class="text-sm font-bold mb-6">Senin - Minggu<br>08.00 - 20.00 WIB</p>
                 <p class="text-xs text-blue-300 uppercase tracking-widest mb-2">Support Email:</p>
                 <p class="text-sm font-bold text-white hover:text-blue-200 transition-colors">
-                    <a href="mailto:{{ optional($consultant)->email ?? 'sales@hyundai.id' }}">{{ optional($consultant)->email ?? 'sales@hyundai.id' }}</a>
+                    <a href="mailto:{{ optional($consultant)->email ?? 'sales@hyundaisurabaya.com' }}">{{ optional($consultant)->email ?? 'sales@hyundaisurabaya.com' }}</a>
                 </p>
             </div>
         </div>
